@@ -1,0 +1,116 @@
+{
+  "_metadata": {
+    "description": "MITRE ATT&CK mapping for CICIDS2017 attack categories",
+    "framework_version": "ATT&CK v14",
+    "created": "2026-09-23",
+    "project": "Agentic AI-Powered IDS"
+  },
+  "BENIGN": {
+    "technique_id": null,
+    "technique_name": "N/A — Normal Traffic",
+    "tactic": "N/A",
+    "tactic_id": null,
+    "subtechnique_id": null,
+    "subtechnique_name": null,
+    "severity": "none",
+    "recommended_action": "No action required. Continue monitoring.",
+    "description": "Normal benign network traffic with no malicious indicators detected.",
+    "traffic_signature": "Balanced forward/backward packet ratios, moderate flow rates, typical session durations."
+  },
+  "DoS": {
+    "technique_id": "T1498",
+    "technique_name": "Network Denial of Service",
+    "tactic": "Impact",
+    "tactic_id": "TA0040",
+    "subtechnique_id": "T1498.001",
+    "subtechnique_name": "Direct Network Flood",
+    "severity": "high",
+    "recommended_action": "Rate-limit or block source IPs. Enable upstream ISP scrubbing. Alert NOC.",
+    "description": "Adversary floods a target network or service with high-volume traffic to exhaust bandwidth or processing resources, causing degraded availability or complete outage.",
+    "traffic_signature": "Extremely high Flow Bytes/s and Flow Packets/s; very short flow duration; minimal backward packets; source IP may be spoofed."
+  },
+  "DDoS": {
+    "technique_id": "T1498",
+    "technique_name": "Network Denial of Service",
+    "tactic": "Impact",
+    "tactic_id": "TA0040",
+    "subtechnique_id": "T1498.001",
+    "subtechnique_name": "Direct Network Flood — Distributed",
+    "severity": "critical",
+    "recommended_action": "Activate DDoS mitigation (CDN scrubbing, BGP blackhole). Block C2 IPs. Escalate to CSIRT.",
+    "description": "Multiple compromised hosts (botnet) simultaneously send high-volume traffic to a single target, amplifying the denial-of-service effect far beyond what a single attacker could achieve.",
+    "traffic_signature": "Massive concurrent flows from distributed source IPs; near-zero backward packet length; very high packet rate; UDP/ICMP floods common."
+  },
+  "PortScan": {
+    "technique_id": "T1046",
+    "technique_name": "Network Service Discovery",
+    "tactic": "Discovery",
+    "tactic_id": "TA0007",
+    "subtechnique_id": null,
+    "subtechnique_name": null,
+    "severity": "medium",
+    "recommended_action": "Block scanning source IP. Log and alert. Review exposed services. Harden firewall rules.",
+    "description": "Adversary sends probe packets to a range of ports on target hosts to enumerate open services, OS fingerprint, and identify potential attack vectors for subsequent exploitation.",
+    "traffic_signature": "Many short-duration flows to sequential destination ports; near-zero Total Length of Bwd Packets (ports are closed/filtered); low packet count per flow (SYN-only or single packet)."
+  },
+  "BruteForce": {
+    "technique_id": "T1110",
+    "technique_name": "Brute Force",
+    "tactic": "Credential Access",
+    "tactic_id": "TA0006",
+    "subtechnique_id": "T1110.001",
+    "subtechnique_name": "Password Guessing",
+    "severity": "high",
+    "recommended_action": "Lock account after N failures. Enable MFA. Block source IP. Audit auth logs for successful logins after the burst.",
+    "description": "Adversary systematically attempts large numbers of username/password combinations against authentication services such as SSH (port 22), FTP (port 21), or HTTP login forms to gain unauthorized access.",
+    "traffic_signature": "High volume of small forward packets to a single destination port (21/22/80); repeated SYN-ACK handshakes; low payload size per flow; periodic retries from same source IP."
+  },
+  "Bot": {
+    "technique_id": "T1071",
+    "technique_name": "Application Layer Protocol",
+    "tactic": "Command and Control",
+    "tactic_id": "TA0011",
+    "subtechnique_id": "T1071.001",
+    "subtechnique_name": "Web Protocols (HTTP/HTTPS C2)",
+    "severity": "high",
+    "recommended_action": "Isolate infected host. Block C2 domain/IP. Perform forensic analysis. Re-image if confirmed compromise.",
+    "description": "Compromised host (bot) communicates with a Command-and-Control (C2) server using application-layer protocols (HTTP, IRC, DNS) to receive instructions, exfiltrate data, or participate in coordinated attacks.",
+    "traffic_signature": "Regular periodic beaconing intervals; unusual destination IPs or domains; encrypted or encoded payloads; mix of low-volume keep-alive and occasional burst traffic."
+  },
+  "WebAttack": {
+    "technique_id": "T1190",
+    "technique_name": "Exploit Public-Facing Application",
+    "tactic": "Initial Access",
+    "tactic_id": "TA0001",
+    "subtechnique_id": null,
+    "subtechnique_name": null,
+    "severity": "high",
+    "recommended_action": "Patch vulnerable application. Deploy WAF rules. Investigate server logs for successful exploitation. Check for webshells.",
+    "description": "Adversary exploits vulnerabilities in internet-facing web applications including Cross-Site Scripting (XSS), SQL Injection, and HTTP brute force to gain initial foothold or extract sensitive data.",
+    "traffic_signature": "HTTP POST/GET floods to web server; anomalous URI patterns; high forward payload length containing injection strings; destination port 80 or 443."
+  },
+  "Infiltration": {
+    "technique_id": "T1078",
+    "technique_name": "Valid Accounts",
+    "tactic": "Defense Evasion",
+    "tactic_id": "TA0005",
+    "subtechnique_id": "T1078.003",
+    "subtechnique_name": "Local Accounts",
+    "severity": "critical",
+    "recommended_action": "Revoke compromised credentials immediately. Enable privileged access monitoring. Conduct full incident response.",
+    "description": "Adversary leverages stolen or compromised legitimate credentials or uses covert channels to infiltrate the target network, blending in with normal user activity to evade detection.",
+    "traffic_signature": "Legitimate-looking traffic patterns from unexpected source IPs; access to internal resources not typical for the account; may use non-standard ports or tunneling."
+  },
+  "Heartbleed": {
+    "technique_id": "T1212",
+    "technique_name": "Exploitation for Credential Access",
+    "tactic": "Credential Access",
+    "tactic_id": "TA0006",
+    "subtechnique_id": null,
+    "subtechnique_name": null,
+    "severity": "critical",
+    "recommended_action": "Patch OpenSSL immediately (CVE-2014-0160). Revoke and reissue all TLS certificates and session keys. Audit for data exfiltration.",
+    "description": "Exploitation of the OpenSSL Heartbleed vulnerability (CVE-2014-0160) via malformed TLS heartbeat requests that cause the server to leak up to 64KB of memory per request, potentially exposing private keys, passwords, and session tokens.",
+    "traffic_signature": "Malformed TLS heartbeat packets to port 443; payload length mismatch in heartbeat request; server returns oversized response; repeated small requests from same source."
+  }
+}

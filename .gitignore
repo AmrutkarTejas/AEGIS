@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Node / Frontend
+TY_EDI/frontend/node_modules/
+node_modules/
+dist/
+build/
+.vite/
+
+# Large files exceeding GitHub 100MB limit
+TY_EDI/data/processed_data.csv
+TY_EDI/models/*.pkl
+*.pkl
+*.csv
+
+# Exceptions: keep demo/test sample pools if small
+!TY_EDI/data/demo_samples.csv
+!TY_EDI/data/test_samples_pool.csv
+
+# OS / IDE
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+*.log
