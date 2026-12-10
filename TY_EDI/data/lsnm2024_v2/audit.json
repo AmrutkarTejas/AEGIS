@@ -1,0 +1,198 @@
+{
+  "class_counts": {
+    "Benign": 1259470,
+    "ARP-spoof": 96895,
+    "DDOS RAW": 326485,
+    "DDOS icmp": 199991,
+    "DDOS-UDP": 318209,
+    "DOS": 369288,
+    "Exploiting FTP": 207803,
+    "FTP Brute Force": 121916,
+    "Fuzzing": 117558,
+    "ICMP Flood": 240082,
+    "Port Scanning": 162319,
+    "Remote Code Execution": 278873,
+    "SQL injection": 287725,
+    "SSH Brute Force": 139762,
+    "XSS": 217591,
+    "syn flood": 199949
+  },
+  "captures": [
+    {
+      "file": "Dataset-Ready (Use This)/Benign/normal_data.csv",
+      "folder": "Benign",
+      "rows": 1259470,
+      "labels": {
+        "normal": 1259470
+      },
+      "width_mismatches": {},
+      "timestamp_reversals": 0
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/ARP-spoof/MITM-ARP Spoofing.csv",
+      "folder": "ARP-spoof",
+      "rows": 96895,
+      "labels": {
+        "MITM-ARP-Spoofing": 96895
+      },
+      "width_mismatches": {},
+      "timestamp_reversals": 0
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/DDOS RAW/DDOSRAW.csv",
+      "folder": "DDOS RAW",
+      "rows": 326485,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 0
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/DDOS icmp/DDOS ICMP.csv",
+      "folder": "DDOS icmp",
+      "rows": 199991,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 99905
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/DDOS-UDP/3.csv",
+      "folder": "DDOS-UDP",
+      "rows": 318209,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 0
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/DOS/DOS_csvvvv.csv",
+      "folder": "DOS",
+      "rows": 369288,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 3
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/Exploiting FTP/5.csv",
+      "folder": "Exploiting FTP",
+      "rows": 135729,
+      "labels": {
+        "Exploiting-FTP": 135729
+      },
+      "width_mismatches": {},
+      "timestamp_reversals": 0
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/Exploiting FTP/FTP_EXP1.csv",
+      "folder": "Exploiting FTP",
+      "rows": 72074,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 0
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/FTP Brute Force/10.csv",
+      "folder": "FTP Brute Force",
+      "rows": 121916,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 8
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/Fuzzing/Fuzzing.csv",
+      "folder": "Fuzzing",
+      "rows": 117558,
+      "labels": {
+        "fuzzing": 117558
+      },
+      "width_mismatches": {},
+      "timestamp_reversals": 0
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/ICMP Flood/ICMP-Flood.csv",
+      "folder": "ICMP Flood",
+      "rows": 240082,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 0
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/Port Scanning/6.csv",
+      "folder": "Port Scanning",
+      "rows": 162319,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 698
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/Remote Code Execution/7.csv",
+      "folder": "Remote Code Execution",
+      "rows": 278873,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 0
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/SQL injection/SQL Injection.csv",
+      "folder": "SQL injection",
+      "rows": 271,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 1
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/SQL injection/SQL-Injection2.csv",
+      "folder": "SQL injection",
+      "rows": 17868,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 0
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/SQL injection/SQLinjection-UPDATED.csv",
+      "folder": "SQL injection",
+      "rows": 269586,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 0
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/SSH Brute Force/12.csv",
+      "folder": "SSH Brute Force",
+      "rows": 139762,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 885
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/XSS/9.csv",
+      "folder": "XSS",
+      "rows": 2128,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 0
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/XSS/XSS-1.csv",
+      "folder": "XSS",
+      "rows": 2318,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 2
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/XSS/XSS-2.csv",
+      "folder": "XSS",
+      "rows": 213145,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 1
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/syn flood/SYN-Flood.csv",
+      "folder": "syn flood",
+      "rows": 199949,
+      "labels": {},
+      "width_mismatches": {},
+      "timestamp_reversals": 100208
+    }
+  ]
+}
