@@ -1,0 +1,159 @@
+{
+  "model": "LightGBM",
+  "classes": [
+    "Benign",
+    "FTP Exploitation",
+    "SQL Injection",
+    "XSS"
+  ],
+  "features": [
+    "duration_s",
+    "forward_packets",
+    "reverse_packets",
+    "reverse_fraction",
+    "packets_per_second",
+    "ftp_service",
+    "web_service"
+  ],
+  "recording_groups": {
+    "train": [
+      "UNSW-NB15 February recording"
+    ],
+    "validation": [
+      "DARPA IDEVAL 1998 week 3 Wednesday",
+      "Berkat Enriched CICIDS2017 Web Attacks"
+    ],
+    "test": [
+      "UNSW-NB15 January recording"
+    ]
+  },
+  "counts": {
+    "train": {
+      "SQL Injection": 462,
+      "XSS": 630,
+      "FTP Exploitation": 208,
+      "Benign": 1300
+    },
+    "test": {
+      "XSS": 106,
+      "SQL Injection": 80,
+      "FTP Exploitation": 36,
+      "Benign": 222
+    },
+    "validation": {
+      "SQL Injection": 11812,
+      "Benign": 10538,
+      "XSS": 7030,
+      "FTP Exploitation": 3
+    }
+  },
+  "darpa_validation_counts": {
+    "Benign": 1782,
+    "FTP Exploitation": 3
+  },
+  "darpa_capture_ends_with_partial_packet": true,
+  "validation_trials": [
+    {
+      "num_leaves": 8,
+      "feature_fraction": 0.8,
+      "rounds": 9,
+      "validation_balanced_accuracy": 0.3912265532893509
+    },
+    {
+      "num_leaves": 16,
+      "feature_fraction": 1.0,
+      "rounds": 8,
+      "validation_balanced_accuracy": 0.3904793286546414
+    },
+    {
+      "num_leaves": 31,
+      "feature_fraction": 1.0,
+      "rounds": 8,
+      "validation_balanced_accuracy": 0.38407393863756034
+    },
+    {
+      "num_leaves": 63,
+      "feature_fraction": 1.0,
+      "rounds": 8,
+      "validation_balanced_accuracy": 0.38336222863566244
+    }
+  ],
+  "selected": {
+    "num_leaves": 8,
+    "feature_fraction": 0.8,
+    "rounds": 9,
+    "validation_balanced_accuracy": 0.3912265532893509
+  },
+  "test": {
+    "accuracy": 0.8018018018018018,
+    "balanced_accuracy": 0.7919241175137401,
+    "macro_f1": 0.7545727772605128,
+    "benign_false_positive_rate": 0.05405405405405406,
+    "confusion_matrix": [
+      [
+        210,
+        7,
+        1,
+        4
+      ],
+      [
+        0,
+        35,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        66,
+        14
+      ],
+      [
+        1,
+        2,
+        58,
+        45
+      ]
+    ],
+    "per_class": {
+      "Benign": {
+        "precision": 0.995260663507109,
+        "recall": 0.9459459459459459,
+        "f1-score": 0.9699769053117783,
+        "support": 222.0
+      },
+      "FTP Exploitation": {
+        "precision": 0.7954545454545454,
+        "recall": 0.9722222222222222,
+        "f1-score": 0.875,
+        "support": 36.0
+      },
+      "SQL Injection": {
+        "precision": 0.528,
+        "recall": 0.825,
+        "f1-score": 0.6439024390243903,
+        "support": 80.0
+      },
+      "XSS": {
+        "precision": 0.703125,
+        "recall": 0.42452830188679247,
+        "f1-score": 0.5294117647058824,
+        "support": 106.0
+      },
+      "accuracy": 0.8018018018018018,
+      "macro avg": {
+        "precision": 0.7554600522404136,
+        "recall": 0.7919241175137401,
+        "f1-score": 0.7545727772605128,
+        "support": 444.0
+      },
+      "weighted avg": {
+        "precision": 0.8251249570606797,
+        "recall": 0.8018018018018018,
+        "f1-score": 0.7983439530630394,
+        "support": 444.0
+      }
+    }
+  },
+  "model_sha256": "2c31ec82152f3d9d574e20b766da6e45caaf49b23dd50666550a40b9e8d345da"
+}

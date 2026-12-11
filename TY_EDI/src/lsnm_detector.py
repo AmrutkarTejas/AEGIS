@@ -3,15 +3,22 @@
 import json
 import math
 from pathlib import Path
+from threading import Lock
 
 import lightgbm as lgb
 import numpy as np
 
 
-MODEL_RUN = "lsnm2024_original_test"
+MODEL_RUN = "lsnm2024_final"
+DEMO_SAMPLES = (
+    {"id": 1767, "label": "Benign"},
+    {"id": 36506, "label": "SQL Injection"},
+    {"id": 28694, "label": "ICMP Flood"},
+)
 FLOAT32_MAX = float(np.finfo(np.float32).max)
 ATTACK_MAPPING = {
     "Benign": "BENIGN",
+    "MITM ARP Spoofing": "ARPSpoofing",
     "DoS": "DoS",
     "ICMP Flood": "DoS",
     "SYN Flood": "DoS",
@@ -27,10 +34,11 @@ ATTACK_MAPPING = {
 
 
 class LsnmDetector:
-    def __init__(self, root):
+    def __init__(self, root, run=MODEL_RUN):
         self.root = Path(root)
-        model_dir = self.root / "models" / MODEL_RUN
-        self.report = json.loads((self.root / "outputs" / MODEL_RUN / "metrics.json").read_text(encoding="utf-8"))
+        self.run = run
+        model_dir = self.root / "models" / run
+        self.report = json.loads((self.root / "outputs" / run / "metrics.json").read_text(encoding="utf-8"))
         self.classes = self.report["classes"]
         self.features = self.report["packet_features"] + self.report["additional_context_features"]
         self.categories = {
@@ -39,6 +47,7 @@ class LsnmDetector:
         }
         self.mitre = json.loads((self.root / "src/mitre_mapping.json").read_text(encoding="utf-8-sig"))
         self.lightgbm = lgb.Booster(model_file=str(model_dir / "lightgbm.txt"))
+        self.predict_lock = Lock()
         if (
             self.lightgbm.feature_name() != [name.replace(" ", "_") for name in self.features]
             or self.lightgbm.num_model_per_iteration() != len(self.classes)
@@ -65,12 +74,14 @@ class LsnmDetector:
 
     def model_info(self):
         return {
+            "model_run": self.run,
             "dataset": self.report["dataset"],
             "classes": self.classes,
             "feature_count": len(self.features),
             "sample_count": len(self.rows),
             "primary_model": "LightGBM",
             "benchmark": self.metrics()[0],
+            "demo_samples": DEMO_SAMPLES,
         }
 
     def metrics(self):
@@ -78,6 +89,7 @@ class LsnmDetector:
             "name": "Within-capture test",
             "description": "Later packets from the same capture files",
             "test_count": sum(self.report["counts"]["test"]),
+            "split_counts": self._split_counts(self.report),
             "models": self._model_scores(self.report),
         }]
         capture_test = self.root / "outputs/lsnm2024_context/metrics.json"
@@ -87,15 +99,25 @@ class LsnmDetector:
                 "name": "Mixed CSV holdout",
                 "description": "Whole CSVs held out for FTP exploitation, SQL injection, and XSS",
                 "test_count": sum(report["counts"]["test"]),
+                "split_counts": self._split_counts(report),
                 "models": self._model_scores(report),
             })
         return benchmarks
 
     @staticmethod
+    def _split_counts(report):
+        return {split: sum(counts) for split, counts in report["counts"].items()}
+
+    @staticmethod
     def _model_scores(report):
         scores = report["models"]["context"]["LightGBM"]
-        return {"LightGBM": {
+        headline = {
             metric: scores[metric] for metric in ("accuracy", "macro_f1", "benign_false_positive_rate")
+        }
+        return {"LightGBM": {
+            **headline,
+            "per_class": [{"label": label, "recall": scores["per_class"][label]["recall"],
+                           "test_count": scores["per_class"][label]["support"]} for label in report["classes"]],
         }}
 
     def sample(self, class_name="ANY"):
@@ -103,6 +125,12 @@ class LsnmDetector:
         if key is None and class_name.upper() != "ANY":
             raise ValueError(f"Unknown LSNM2024 class: {class_name}")
         index = int(self.rng.choice(self.by_class[key])) if key else int(self.rng.integers(len(self.rows)))
+        return self.sample_by_id(index + 1)
+
+    def sample_by_id(self, sample_id):
+        if type(sample_id) is not int or not 1 <= sample_id <= len(self.rows):
+            raise ValueError("Choose a valid recorded sample ID.")
+        index = sample_id - 1
         label = self.classes[self.labels[index]]
         return {
             "id": index + 1,
@@ -130,8 +158,10 @@ class LsnmDetector:
         if all(value is None for value in values):
             raise ValueError("At least one feature value is required")
         vector = np.asarray([values], dtype=np.float32)
-        lgb_prob = self.lightgbm.predict(vector, num_threads=2)[0]
-        lgb_index = int(lgb_prob.argmax())
+        with self.predict_lock:
+            lgb_prob = self.lightgbm.predict(vector, num_threads=2)[0]
+            lgb_index = int(lgb_prob.argmax())
+            attributions = self._attributions(vector, features, lgb_index)
         label = self.classes[lgb_index]
         mapping = self.mitre.get(ATTACK_MAPPING.get(label))
         return {
@@ -142,7 +172,7 @@ class LsnmDetector:
                 {"label": name, "lgb_prob": round(float(lgb_prob[i]) * 100, 2)}
                 for i, name in enumerate(self.classes)
             ],
-            "attributions": self._attributions(vector, features, lgb_index),
+            "attributions": attributions,
             "mitre": {key: mapping[key] for key in (
                 "technique_id", "technique_name", "tactic", "severity", "recommended_action"
             )} if mapping else None,

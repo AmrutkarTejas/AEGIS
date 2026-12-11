@@ -1,0 +1,315 @@
+{
+  "model": "LightGBM",
+  "classes": [
+    "Benign",
+    "FTP Exploitation",
+    "SQL Injection",
+    "XSS"
+  ],
+  "groups": {
+    "train": [
+      "UNSW-NB15 January recording (FTP service)",
+      "UNSW-NB15 February recording (FTP service)",
+      "Berkat 2026 enriched web recordings"
+    ],
+    "validation": [
+      "Corrected CSE-CIC-IDS2018 February 22 web recording",
+      "DARPA IDEVAL week 3 Wednesday"
+    ],
+    "test": [
+      "Corrected CICIDS2017 Thursday web recording",
+      "DARPA IDEVAL week 2 Friday"
+    ]
+  },
+  "flow_counts": {
+    "train": {
+      "SQL Injection": 10534,
+      "Benign": 8993,
+      "XSS": 7027,
+      "FTP Exploitation": 237
+    },
+    "validation": {
+      "XSS": 40,
+      "SQL Injection": 16,
+      "Benign": 59,
+      "FTP Exploitation": 3
+    },
+    "test": {
+      "XSS": 18,
+      "SQL Injection": 13,
+      "Benign": 34,
+      "FTP Exploitation": 3
+    }
+  },
+  "overlap_rows_removed": {
+    "train": 0,
+    "validation": 0
+  },
+  "darpa_partial_tail": {
+    "validation": true,
+    "test": true
+  },
+  "validation_trials": [
+    {
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "ftp_service",
+        "web_service"
+      ],
+      "leaves": 15,
+      "rounds": 6,
+      "score": 0.3936116996233522,
+      "validation_balanced_accuracy": 0.4507415254237288,
+      "validation_xss": {
+        "precision": 1.0,
+        "recall": 0.125,
+        "f1-score": 0.2222222222222222,
+        "support": 40.0
+      }
+    },
+    {
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "ftp_service",
+        "web_service",
+        "forward_payload_bytes",
+        "reverse_payload_bytes",
+        "forward_length_max",
+        "reverse_length_max",
+        "forward_length_std",
+        "reverse_length_std",
+        "forward_iat_mean",
+        "reverse_iat_mean",
+        "forward_iat_std",
+        "reverse_iat_std",
+        "forward_data_packets",
+        "reverse_payload_fraction"
+      ],
+      "leaves": 15,
+      "rounds": 10,
+      "score": 0.707274011299435,
+      "validation_balanced_accuracy": 0.6652542372881356,
+      "validation_xss": {
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "f1-score": 0.8333333333333334,
+        "support": 40.0
+      }
+    },
+    {
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "ftp_service",
+        "web_service",
+        "forward_payload_bytes",
+        "reverse_payload_bytes",
+        "forward_length_max",
+        "reverse_length_max",
+        "forward_length_std",
+        "reverse_length_std",
+        "forward_iat_mean",
+        "reverse_iat_mean",
+        "forward_iat_std",
+        "reverse_iat_std",
+        "forward_data_packets",
+        "reverse_payload_fraction"
+      ],
+      "leaves": 31,
+      "rounds": 13,
+      "score": 0.7013750415420406,
+      "validation_balanced_accuracy": 0.673728813559322,
+      "validation_xss": {
+        "precision": 0.6451612903225806,
+        "recall": 1.0,
+        "f1-score": 0.7843137254901961,
+        "support": 40.0
+      }
+    }
+  ],
+  "selected": {
+    "features": [
+      "duration_s",
+      "forward_packets",
+      "reverse_packets",
+      "reverse_fraction",
+      "packets_per_second",
+      "ftp_service",
+      "web_service",
+      "forward_payload_bytes",
+      "reverse_payload_bytes",
+      "forward_length_max",
+      "reverse_length_max",
+      "forward_length_std",
+      "reverse_length_std",
+      "forward_iat_mean",
+      "reverse_iat_mean",
+      "forward_iat_std",
+      "reverse_iat_std",
+      "forward_data_packets",
+      "reverse_payload_fraction"
+    ],
+    "leaves": 15,
+    "rounds": 10,
+    "score": 0.707274011299435,
+    "validation_balanced_accuracy": 0.6652542372881356,
+    "validation_xss": {
+      "precision": 0.7142857142857143,
+      "recall": 1.0,
+      "f1-score": 0.8333333333333334,
+      "support": 40.0
+    }
+  },
+  "test_baseline": {
+    "accuracy": 0.3088235294117647,
+    "balanced_accuracy": 0.5,
+    "macro_f1": 0.21428571428571427,
+    "confusion_matrix": [
+      [
+        0,
+        9,
+        5,
+        20
+      ],
+      [
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        7
+      ],
+      [
+        0,
+        0,
+        0,
+        18
+      ]
+    ],
+    "per_class": {
+      "Benign": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 34.0
+      },
+      "FTP Exploitation": {
+        "precision": 0.16666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.2857142857142857,
+        "support": 3.0
+      },
+      "SQL Injection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 13.0
+      },
+      "XSS": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1-score": 0.5714285714285714,
+        "support": 18.0
+      },
+      "accuracy": 0.3088235294117647,
+      "macro avg": {
+        "precision": 0.14166666666666666,
+        "recall": 0.5,
+        "f1-score": 0.21428571428571427,
+        "support": 68.0
+      },
+      "weighted avg": {
+        "precision": 0.11323529411764706,
+        "recall": 0.3088235294117647,
+        "f1-score": 0.1638655462184874,
+        "support": 68.0
+      }
+    }
+  },
+  "test": {
+    "accuracy": 0.75,
+    "balanced_accuracy": 0.7205882352941176,
+    "macro_f1": 0.5872549019607842,
+    "confusion_matrix": [
+      [
+        30,
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        9
+      ],
+      [
+        0,
+        0,
+        0,
+        18
+      ]
+    ],
+    "per_class": {
+      "Benign": {
+        "precision": 0.8823529411764706,
+        "recall": 0.8823529411764706,
+        "f1-score": 0.8823529411764706,
+        "support": 34.0
+      },
+      "FTP Exploitation": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 3.0
+      },
+      "SQL Injection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 13.0
+      },
+      "XSS": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.8,
+        "support": 18.0
+      },
+      "accuracy": 0.75,
+      "macro avg": {
+        "precision": 0.5122549019607843,
+        "recall": 0.7205882352941176,
+        "f1-score": 0.5872549019607842,
+        "support": 68.0
+      },
+      "weighted avg": {
+        "precision": 0.6397058823529411,
+        "recall": 0.75,
+        "f1-score": 0.6823529411764706,
+        "support": 68.0
+      }
+    }
+  },
+  "model_sha256": "4218d0e2581b8a4ca5e63ba2829245266e57a5e8ec30b94821ac10b6ec37c15b"
+}

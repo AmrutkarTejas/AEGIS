@@ -101,6 +101,15 @@
     "description": "Adversary leverages stolen or compromised legitimate credentials or uses covert channels to infiltrate the target network, blending in with normal user activity to evade detection.",
     "traffic_signature": "Legitimate-looking traffic patterns from unexpected source IPs; access to internal resources not typical for the account; may use non-standard ports or tunneling."
   },
+  "ARPSpoofing": {
+    "technique_id": "T1557.002",
+    "technique_name": "ARP Cache Poisoning",
+    "tactic": "Credential Access, Collection",
+    "severity": "high",
+    "recommended_action": "Review ARP table changes and compare switch observations with expected address bindings.",
+    "description": "Suspicious changes in address bindings may indicate an adversary in the middle.",
+    "traffic_signature": "Unexpected or conflicting hardware address bindings."
+  },
   "Heartbleed": {
     "technique_id": "T1212",
     "technique_name": "Exploitation for Credential Access",

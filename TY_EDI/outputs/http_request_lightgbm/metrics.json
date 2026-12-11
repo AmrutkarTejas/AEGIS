@@ -1,0 +1,211 @@
+{
+  "model": "LightGBM",
+  "classes": [
+    "Benign",
+    "SQL Injection",
+    "XSS"
+  ],
+  "groups": {
+    "train": "WAMM DS-Augmented-v2 request archive",
+    "validation": "CICIDS2017 Thursday recording, corrected flow annotations",
+    "test": "ECML/PKDD web traffic challenge request collection"
+  },
+  "counts": {
+    "train": {
+      "Benign": 24000,
+      "SQL Injection": 24000,
+      "XSS": 2888
+    },
+    "validation": {
+      "XSS": 18,
+      "SQL Injection": 13,
+      "Benign": 62
+    },
+    "test": {
+      "SQL Injection": 2239,
+      "XSS": 1786,
+      "Benign": 10318
+    }
+  },
+  "validation_label_join": {
+    "matched_flows": 1394,
+    "unassigned_requests": 67
+  },
+  "cross_source_duplicate_rows_removed": {
+    "train": 0,
+    "test": 0
+  },
+  "selection": {
+    "features": [
+      "request_target_length",
+      "parameter_count",
+      "body_length",
+      "is_post",
+      "argument_length",
+      "digit_fraction",
+      "punctuation_39",
+      "punctuation_34",
+      "punctuation_60",
+      "punctuation_62",
+      "punctuation_61",
+      "punctuation_40",
+      "punctuation_41",
+      "punctuation_59",
+      "punctuation_47",
+      "punctuation_92",
+      "punctuation_37",
+      "punctuation_58",
+      "sql_vocabulary_count",
+      "web_vocabulary_count",
+      "markup_token_count",
+      "expression_operator_count",
+      "quoted_value_count"
+    ],
+    "leaves": 15,
+    "rounds": 85,
+    "validation_macro_f1": 0.25297056113293565
+  },
+  "validation_trials": [
+    {
+      "features": [
+        "request_target_length",
+        "parameter_count",
+        "body_length",
+        "is_post",
+        "argument_length",
+        "digit_fraction",
+        "punctuation_39",
+        "punctuation_34",
+        "punctuation_60",
+        "punctuation_62",
+        "punctuation_61",
+        "punctuation_40",
+        "punctuation_41",
+        "punctuation_59",
+        "punctuation_47",
+        "punctuation_92",
+        "punctuation_37",
+        "punctuation_58"
+      ],
+      "leaves": 15,
+      "rounds": 85,
+      "validation_macro_f1": 0.23209446380178086
+    },
+    {
+      "features": [
+        "request_target_length",
+        "parameter_count",
+        "body_length",
+        "is_post",
+        "argument_length",
+        "digit_fraction",
+        "punctuation_39",
+        "punctuation_34",
+        "punctuation_60",
+        "punctuation_62",
+        "punctuation_61",
+        "punctuation_40",
+        "punctuation_41",
+        "punctuation_59",
+        "punctuation_47",
+        "punctuation_92",
+        "punctuation_37",
+        "punctuation_58",
+        "sql_vocabulary_count",
+        "web_vocabulary_count",
+        "markup_token_count",
+        "expression_operator_count",
+        "quoted_value_count"
+      ],
+      "leaves": 15,
+      "rounds": 85,
+      "validation_macro_f1": 0.25297056113293565
+    },
+    {
+      "features": [
+        "request_target_length",
+        "parameter_count",
+        "body_length",
+        "is_post",
+        "argument_length",
+        "digit_fraction",
+        "punctuation_39",
+        "punctuation_34",
+        "punctuation_60",
+        "punctuation_62",
+        "punctuation_61",
+        "punctuation_40",
+        "punctuation_41",
+        "punctuation_59",
+        "punctuation_47",
+        "punctuation_92",
+        "punctuation_37",
+        "punctuation_58",
+        "sql_vocabulary_count",
+        "web_vocabulary_count",
+        "markup_token_count",
+        "expression_operator_count",
+        "quoted_value_count"
+      ],
+      "leaves": 31,
+      "rounds": 85,
+      "validation_macro_f1": 0.24826078314450406
+    }
+  ],
+  "test": {
+    "accuracy": 0.21369309070626788,
+    "balanced_accuracy": 0.3543619586192164,
+    "macro_f1": 0.1521630538176743,
+    "confusion_matrix": [
+      [
+        881,
+        9388,
+        49
+      ],
+      [
+        73,
+        2164,
+        2
+      ],
+      [
+        101,
+        1665,
+        20
+      ]
+    ],
+    "per_class": {
+      "Benign": {
+        "precision": 0.8350710900473933,
+        "recall": 0.08538476448924211,
+        "f1-score": 0.15492833904862394,
+        "support": 10318.0
+      },
+      "SQL Injection": {
+        "precision": 0.16372853143678595,
+        "recall": 0.9665029030817329,
+        "f1-score": 0.2800207039337474,
+        "support": 2239.0
+      },
+      "XSS": {
+        "precision": 0.28169014084507044,
+        "recall": 0.011198208286674132,
+        "f1-score": 0.021540118470651588,
+        "support": 1786.0
+      },
+      "accuracy": 0.21369309070626788,
+      "macro avg": {
+        "precision": 0.42682992077641657,
+        "recall": 0.3543619586192164,
+        "f1-score": 0.1521630538176743,
+        "support": 14343.0
+      },
+      "weighted avg": {
+        "precision": 0.661364448200883,
+        "recall": 0.21369309070626788,
+        "f1-score": 0.15784616956006034,
+        "support": 14343.0
+      }
+    }
+  },
+  "model_sha256": "38ca8091f86b18b7a09e655bf29e1e485908ee6b3d0c0099d9e2a38920a9725a"
+}

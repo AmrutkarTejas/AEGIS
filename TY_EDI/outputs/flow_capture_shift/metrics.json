@@ -1,0 +1,2853 @@
+{
+  "baseline_sha256": "2c31ec82152f3d9d574e20b766da6e45caaf49b23dd50666550a40b9e8d345da",
+  "classes": [
+    "Benign",
+    "FTP Exploitation",
+    "SQL Injection",
+    "XSS"
+  ],
+  "diagnosis": {
+    "web_flows": 62,
+    "web_flows_predicted_ftp": 12,
+    "median_distances": {
+      "later_web": 1.9483883014853816,
+      "validation_web": 1.972347488814023
+    },
+    "medians_by_class": {
+      "Benign": {
+        "train": {
+          "duration_s": 1.0499420000000002,
+          "forward_packets": 14.0,
+          "reverse_packets": 18.0
+        },
+        "later": {
+          "duration_s": 30.543252,
+          "forward_packets": 13.0,
+          "reverse_packets": 11.0
+        }
+      },
+      "SQL Injection": {
+        "train": {
+          "duration_s": 0.539131,
+          "forward_packets": 10.0,
+          "reverse_packets": 6.0
+        },
+        "later": {
+          "duration_s": 5.010373,
+          "forward_packets": 6.0,
+          "reverse_packets": 5.0
+        }
+      },
+      "XSS": {
+        "train": {
+          "duration_s": 0.543332,
+          "forward_packets": 10.0,
+          "reverse_packets": 8.0
+        },
+        "later": {
+          "duration_s": 67.745305,
+          "forward_packets": 205.0,
+          "reverse_packets": 105.0
+        }
+      }
+    }
+  },
+  "train_recordings": [
+    "UNSW-NB15 February",
+    "Berkat web recordings"
+  ],
+  "validation_recording": "Corrected CSE-CIC-IDS2018 February 22",
+  "validation_baseline": {
+    "accuracy": 0.41964285714285715,
+    "balanced_accuracy": 0.3726190476190476,
+    "macro_f1": 0.2447429906542056,
+    "confusion_matrix": [
+      [
+        8,
+        8,
+        12,
+        28
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        16,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        39
+      ]
+    ],
+    "per_class": {
+      "Benign": {
+        "precision": 1.0,
+        "recall": 0.14285714285714285,
+        "f1-score": 0.25,
+        "support": 56.0
+      },
+      "FTP Exploitation": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "SQL Injection": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 16.0
+      },
+      "XSS": {
+        "precision": 0.582089552238806,
+        "recall": 0.975,
+        "f1-score": 0.7289719626168224,
+        "support": 40.0
+      },
+      "accuracy": 0.41964285714285715,
+      "macro avg": {
+        "precision": 0.3955223880597015,
+        "recall": 0.2794642857142857,
+        "f1-score": 0.2447429906542056,
+        "support": 112.0
+      },
+      "weighted avg": {
+        "precision": 0.7078891257995735,
+        "recall": 0.41964285714285715,
+        "f1-score": 0.385347129506008,
+        "support": 112.0
+      }
+    }
+  },
+  "validation_trials": [
+    {
+      "strategy": "service_constraint",
+      "radius": 0.0,
+      "min_probability": 0.0,
+      "accuracy": 0.5089285714285714,
+      "balanced_accuracy": 0.580952380952381,
+      "per_class_recall": {
+        "Benign": 0.14285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 0.0,
+      "min_probability": 0.0,
+      "accuracy": 0.6428571428571429,
+      "balanced_accuracy": 0.5238095238095238,
+      "per_class_recall": {
+        "Benign": 0.5714285714285714,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 0.0,
+      "min_probability": 0.5,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.4797619047619048,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 0.0,
+      "min_probability": 0.65,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4619047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 0.2,
+      "min_probability": 0.0,
+      "accuracy": 0.5982142857142857,
+      "balanced_accuracy": 0.49404761904761907,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 0.2,
+      "min_probability": 0.5,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.4678571428571428,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 0.2,
+      "min_probability": 0.65,
+      "accuracy": 0.5446428571428571,
+      "balanced_accuracy": 0.45595238095238094,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 0.5,
+      "min_probability": 0.0,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.48214285714285715,
+      "per_class_recall": {
+        "Benign": 0.44642857142857145,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 0.5,
+      "min_probability": 0.5,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4619047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 0.5,
+      "min_probability": 0.65,
+      "accuracy": 0.5446428571428571,
+      "balanced_accuracy": 0.45595238095238094,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 1.0,
+      "min_probability": 0.0,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.47380952380952385,
+      "per_class_recall": {
+        "Benign": 0.44642857142857145,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 1.0,
+      "min_probability": 0.5,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4619047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 1.0,
+      "min_probability": 0.65,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4619047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 1.5,
+      "min_probability": 0.0,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.4678571428571428,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 1.5,
+      "min_probability": 0.5,
+      "accuracy": 0.5446428571428571,
+      "balanced_accuracy": 0.45595238095238094,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_12",
+      "radius": 1.5,
+      "min_probability": 0.65,
+      "accuracy": 0.5446428571428571,
+      "balanced_accuracy": 0.45595238095238094,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 0.0,
+      "min_probability": 0.0,
+      "accuracy": 0.6696428571428571,
+      "balanced_accuracy": 0.5416666666666666,
+      "per_class_recall": {
+        "Benign": 0.625,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 0.0,
+      "min_probability": 0.5,
+      "accuracy": 0.6517857142857143,
+      "balanced_accuracy": 0.5297619047619048,
+      "per_class_recall": {
+        "Benign": 0.5892857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 0.0,
+      "min_probability": 0.65,
+      "accuracy": 0.6160714285714286,
+      "balanced_accuracy": 0.5035714285714286,
+      "per_class_recall": {
+        "Benign": 0.5357142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 0.2,
+      "min_probability": 0.0,
+      "accuracy": 0.6339285714285714,
+      "balanced_accuracy": 0.5178571428571429,
+      "per_class_recall": {
+        "Benign": 0.5535714285714286,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 0.2,
+      "min_probability": 0.5,
+      "accuracy": 0.6339285714285714,
+      "balanced_accuracy": 0.5178571428571429,
+      "per_class_recall": {
+        "Benign": 0.5535714285714286,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 0.2,
+      "min_probability": 0.65,
+      "accuracy": 0.5982142857142857,
+      "balanced_accuracy": 0.4916666666666667,
+      "per_class_recall": {
+        "Benign": 0.5,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 0.5,
+      "min_probability": 0.0,
+      "accuracy": 0.6160714285714286,
+      "balanced_accuracy": 0.5059523809523809,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 0.5,
+      "min_probability": 0.5,
+      "accuracy": 0.6160714285714286,
+      "balanced_accuracy": 0.5059523809523809,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 0.5,
+      "min_probability": 0.65,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.4797619047619048,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 1.0,
+      "min_probability": 0.0,
+      "accuracy": 0.6071428571428571,
+      "balanced_accuracy": 0.4976190476190476,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 1.0,
+      "min_probability": 0.5,
+      "accuracy": 0.6071428571428571,
+      "balanced_accuracy": 0.4976190476190476,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 1.0,
+      "min_probability": 0.65,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.4797619047619048,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 1.5,
+      "min_probability": 0.0,
+      "accuracy": 0.5982142857142857,
+      "balanced_accuracy": 0.4916666666666667,
+      "per_class_recall": {
+        "Benign": 0.5,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 1.5,
+      "min_probability": 0.5,
+      "accuracy": 0.5982142857142857,
+      "balanced_accuracy": 0.4916666666666667,
+      "per_class_recall": {
+        "Benign": 0.5,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_7_50",
+      "radius": 1.5,
+      "min_probability": 0.65,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.4797619047619048,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 0.0,
+      "min_probability": 0.0,
+      "accuracy": 0.2857142857142857,
+      "balanced_accuracy": 0.19047619047619047,
+      "per_class_recall": {
+        "Benign": 0.5714285714285714,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 0.0,
+      "min_probability": 0.5,
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.16904761904761903,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 0.0,
+      "min_probability": 0.65,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.4946428571428571,
+      "per_class_recall": {
+        "Benign": 0.44642857142857145,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 0.2,
+      "min_probability": 0.0,
+      "accuracy": 0.25892857142857145,
+      "balanced_accuracy": 0.17261904761904764,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 0.2,
+      "min_probability": 0.5,
+      "accuracy": 0.23214285714285715,
+      "balanced_accuracy": 0.15714285714285717,
+      "per_class_recall": {
+        "Benign": 0.44642857142857145,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 0.2,
+      "min_probability": 0.65,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.4886904761904762,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 0.5,
+      "min_probability": 0.0,
+      "accuracy": 0.24107142857142858,
+      "balanced_accuracy": 0.16071428571428573,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 0.5,
+      "min_probability": 0.5,
+      "accuracy": 0.22321428571428573,
+      "balanced_accuracy": 0.15119047619047618,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 0.5,
+      "min_probability": 0.65,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.48273809523809524,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 1.0,
+      "min_probability": 0.0,
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.16904761904761903,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 1.0,
+      "min_probability": 0.5,
+      "accuracy": 0.22321428571428573,
+      "balanced_accuracy": 0.15119047619047618,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 1.0,
+      "min_probability": 0.65,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.4886904761904762,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 1.5,
+      "min_probability": 0.0,
+      "accuracy": 0.24107142857142858,
+      "balanced_accuracy": 0.1630952380952381,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 1.5,
+      "min_probability": 0.5,
+      "accuracy": 0.21428571428571427,
+      "balanced_accuracy": 0.14523809523809525,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_12",
+      "radius": 1.5,
+      "min_probability": 0.65,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.48273809523809524,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 0.0,
+      "min_probability": 0.0,
+      "accuracy": 0.36607142857142855,
+      "balanced_accuracy": 0.24404761904761904,
+      "per_class_recall": {
+        "Benign": 0.7321428571428571,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 0.0,
+      "min_probability": 0.5,
+      "accuracy": 0.3482142857142857,
+      "balanced_accuracy": 0.23214285714285712,
+      "per_class_recall": {
+        "Benign": 0.6964285714285714,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 0.0,
+      "min_probability": 0.65,
+      "accuracy": 0.3125,
+      "balanced_accuracy": 0.21071428571428572,
+      "per_class_recall": {
+        "Benign": 0.6071428571428571,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 0.2,
+      "min_probability": 0.0,
+      "accuracy": 0.32142857142857145,
+      "balanced_accuracy": 0.2142857142857143,
+      "per_class_recall": {
+        "Benign": 0.6428571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 0.2,
+      "min_probability": 0.5,
+      "accuracy": 0.32142857142857145,
+      "balanced_accuracy": 0.2142857142857143,
+      "per_class_recall": {
+        "Benign": 0.6428571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 0.2,
+      "min_probability": 0.65,
+      "accuracy": 0.2857142857142857,
+      "balanced_accuracy": 0.19285714285714287,
+      "per_class_recall": {
+        "Benign": 0.5535714285714286,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 0.5,
+      "min_probability": 0.0,
+      "accuracy": 0.30357142857142855,
+      "balanced_accuracy": 0.20238095238095236,
+      "per_class_recall": {
+        "Benign": 0.6071428571428571,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 0.5,
+      "min_probability": 0.5,
+      "accuracy": 0.30357142857142855,
+      "balanced_accuracy": 0.20238095238095236,
+      "per_class_recall": {
+        "Benign": 0.6071428571428571,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 0.5,
+      "min_probability": 0.65,
+      "accuracy": 0.26785714285714285,
+      "balanced_accuracy": 0.18095238095238098,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 1.0,
+      "min_probability": 0.0,
+      "accuracy": 0.26785714285714285,
+      "balanced_accuracy": 0.18095238095238098,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 1.0,
+      "min_probability": 0.5,
+      "accuracy": 0.26785714285714285,
+      "balanced_accuracy": 0.18095238095238098,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 1.0,
+      "min_probability": 0.65,
+      "accuracy": 0.26785714285714285,
+      "balanced_accuracy": 0.18095238095238098,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 1.5,
+      "min_probability": 0.0,
+      "accuracy": 0.25892857142857145,
+      "balanced_accuracy": 0.17500000000000002,
+      "per_class_recall": {
+        "Benign": 0.5,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 1.5,
+      "min_probability": 0.5,
+      "accuracy": 0.25892857142857145,
+      "balanced_accuracy": 0.17500000000000002,
+      "per_class_recall": {
+        "Benign": 0.5,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.25_15_50",
+      "radius": 1.5,
+      "min_probability": 0.65,
+      "accuracy": 0.25892857142857145,
+      "balanced_accuracy": 0.17500000000000002,
+      "per_class_recall": {
+        "Benign": 0.5,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 0.0,
+      "min_probability": 0.0,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.48214285714285715,
+      "per_class_recall": {
+        "Benign": 0.44642857142857145,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 0.0,
+      "min_probability": 0.5,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.4946428571428571,
+      "per_class_recall": {
+        "Benign": 0.44642857142857145,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 0.0,
+      "min_probability": 0.65,
+      "accuracy": 0.6428571428571429,
+      "balanced_accuracy": 0.6702380952380952,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 0.2,
+      "min_probability": 0.0,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.4761904761904762,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 0.2,
+      "min_probability": 0.5,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.4886904761904762,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 0.2,
+      "min_probability": 0.65,
+      "accuracy": 0.6339285714285714,
+      "balanced_accuracy": 0.6642857142857143,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 0.5,
+      "min_probability": 0.0,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.4702380952380952,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 0.5,
+      "min_probability": 0.5,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.48273809523809524,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 0.5,
+      "min_probability": 0.65,
+      "accuracy": 0.6339285714285714,
+      "balanced_accuracy": 0.6642857142857143,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 1.0,
+      "min_probability": 0.0,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4619047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 1.0,
+      "min_probability": 0.5,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.48273809523809524,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 1.0,
+      "min_probability": 0.65,
+      "accuracy": 0.6428571428571429,
+      "balanced_accuracy": 0.6702380952380952,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 1.5,
+      "min_probability": 0.0,
+      "accuracy": 0.5446428571428571,
+      "balanced_accuracy": 0.45595238095238094,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 1.5,
+      "min_probability": 0.5,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4767857142857143,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_12",
+      "radius": 1.5,
+      "min_probability": 0.65,
+      "accuracy": 0.6339285714285714,
+      "balanced_accuracy": 0.6642857142857143,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 0.0,
+      "min_probability": 0.0,
+      "accuracy": 0.625,
+      "balanced_accuracy": 0.5119047619047619,
+      "per_class_recall": {
+        "Benign": 0.5357142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 0.0,
+      "min_probability": 0.5,
+      "accuracy": 0.6160714285714286,
+      "balanced_accuracy": 0.5059523809523809,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 0.0,
+      "min_probability": 0.65,
+      "accuracy": 0.6428571428571429,
+      "balanced_accuracy": 0.6553571428571429,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 0.2,
+      "min_probability": 0.0,
+      "accuracy": 0.6160714285714286,
+      "balanced_accuracy": 0.5059523809523809,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 0.2,
+      "min_probability": 0.5,
+      "accuracy": 0.6071428571428571,
+      "balanced_accuracy": 0.5,
+      "per_class_recall": {
+        "Benign": 0.5,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 0.2,
+      "min_probability": 0.65,
+      "accuracy": 0.6339285714285714,
+      "balanced_accuracy": 0.6494047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 0.5,
+      "min_probability": 0.0,
+      "accuracy": 0.5982142857142857,
+      "balanced_accuracy": 0.49404761904761907,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 0.5,
+      "min_probability": 0.5,
+      "accuracy": 0.5982142857142857,
+      "balanced_accuracy": 0.49404761904761907,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 0.5,
+      "min_probability": 0.65,
+      "accuracy": 0.6339285714285714,
+      "balanced_accuracy": 0.6494047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 1.0,
+      "min_probability": 0.0,
+      "accuracy": 0.5892857142857143,
+      "balanced_accuracy": 0.4857142857142857,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 1.0,
+      "min_probability": 0.5,
+      "accuracy": 0.5892857142857143,
+      "balanced_accuracy": 0.4857142857142857,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 1.0,
+      "min_probability": 0.65,
+      "accuracy": 0.6339285714285714,
+      "balanced_accuracy": 0.6494047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 1.5,
+      "min_probability": 0.0,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.4797619047619048,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 1.5,
+      "min_probability": 0.5,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.4797619047619048,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_7_50",
+      "radius": 1.5,
+      "min_probability": 0.65,
+      "accuracy": 0.6339285714285714,
+      "balanced_accuracy": 0.6494047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 0.0,
+      "min_probability": 0.0,
+      "accuracy": 0.24107142857142858,
+      "balanced_accuracy": 0.16071428571428573,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 0.0,
+      "min_probability": 0.5,
+      "accuracy": 0.22321428571428573,
+      "balanced_accuracy": 0.1636904761904762,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 0.0,
+      "min_probability": 0.65,
+      "accuracy": 0.625,
+      "balanced_accuracy": 0.6410714285714286,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.95
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 0.2,
+      "min_probability": 0.0,
+      "accuracy": 0.22321428571428573,
+      "balanced_accuracy": 0.1488095238095238,
+      "per_class_recall": {
+        "Benign": 0.44642857142857145,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 0.2,
+      "min_probability": 0.5,
+      "accuracy": 0.21428571428571427,
+      "balanced_accuracy": 0.15773809523809523,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 0.2,
+      "min_probability": 0.65,
+      "accuracy": 0.6160714285714286,
+      "balanced_accuracy": 0.6351190476190476,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.95
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 0.5,
+      "min_probability": 0.0,
+      "accuracy": 0.21428571428571427,
+      "balanced_accuracy": 0.14285714285714285,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 0.5,
+      "min_probability": 0.5,
+      "accuracy": 0.21428571428571427,
+      "balanced_accuracy": 0.15773809523809523,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 0.5,
+      "min_probability": 0.65,
+      "accuracy": 0.6160714285714286,
+      "balanced_accuracy": 0.6351190476190476,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.95
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 1.0,
+      "min_probability": 0.0,
+      "accuracy": 0.22321428571428573,
+      "balanced_accuracy": 0.15119047619047618,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 1.0,
+      "min_probability": 0.5,
+      "accuracy": 0.22321428571428573,
+      "balanced_accuracy": 0.16607142857142856,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 1.0,
+      "min_probability": 0.65,
+      "accuracy": 0.6339285714285714,
+      "balanced_accuracy": 0.6494047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 1.5,
+      "min_probability": 0.0,
+      "accuracy": 0.21428571428571427,
+      "balanced_accuracy": 0.14523809523809525,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 1.5,
+      "min_probability": 0.5,
+      "accuracy": 0.21428571428571427,
+      "balanced_accuracy": 0.16011904761904763,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.5_15_12",
+      "radius": 1.5,
+      "min_probability": 0.65,
+      "accuracy": 0.625,
+      "balanced_accuracy": 0.643452380952381,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 0.0,
+      "min_probability": 0.0,
+      "accuracy": 0.30357142857142855,
+      "balanced_accuracy": 0.20238095238095236,
+      "per_class_recall": {
+        "Benign": 0.6071428571428571,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 0.0,
+      "min_probability": 0.5,
+      "accuracy": 0.2767857142857143,
+      "balanced_accuracy": 0.18452380952380953,
+      "per_class_recall": {
+        "Benign": 0.5535714285714286,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 0.0,
+      "min_probability": 0.65,
+      "accuracy": 0.33035714285714285,
+      "balanced_accuracy": 0.3416666666666666,
+      "per_class_recall": {
+        "Benign": 0.5,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 0.2,
+      "min_probability": 0.0,
+      "accuracy": 0.2767857142857143,
+      "balanced_accuracy": 0.18452380952380953,
+      "per_class_recall": {
+        "Benign": 0.5535714285714286,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 0.2,
+      "min_probability": 0.5,
+      "accuracy": 0.25892857142857145,
+      "balanced_accuracy": 0.17261904761904764,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 0.2,
+      "min_probability": 0.65,
+      "accuracy": 0.32142857142857145,
+      "balanced_accuracy": 0.3357142857142857,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 0.5,
+      "min_probability": 0.0,
+      "accuracy": 0.25892857142857145,
+      "balanced_accuracy": 0.17261904761904764,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 0.5,
+      "min_probability": 0.5,
+      "accuracy": 0.24107142857142858,
+      "balanced_accuracy": 0.16071428571428573,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 0.5,
+      "min_probability": 0.65,
+      "accuracy": 0.32142857142857145,
+      "balanced_accuracy": 0.3357142857142857,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 1.0,
+      "min_probability": 0.0,
+      "accuracy": 0.26785714285714285,
+      "balanced_accuracy": 0.18095238095238098,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 1.0,
+      "min_probability": 0.5,
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.16904761904761903,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 1.0,
+      "min_probability": 0.65,
+      "accuracy": 0.32142857142857145,
+      "balanced_accuracy": 0.3357142857142857,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 1.5,
+      "min_probability": 0.0,
+      "accuracy": 0.25892857142857145,
+      "balanced_accuracy": 0.17500000000000002,
+      "per_class_recall": {
+        "Benign": 0.5,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 1.5,
+      "min_probability": 0.5,
+      "accuracy": 0.24107142857142858,
+      "balanced_accuracy": 0.1630952380952381,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.5_15_50",
+      "radius": 1.5,
+      "min_probability": 0.65,
+      "accuracy": 0.3125,
+      "balanced_accuracy": 0.32976190476190476,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 0.0,
+      "min_probability": 0.0,
+      "accuracy": 0.5892857142857143,
+      "balanced_accuracy": 0.48809523809523814,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 0.0,
+      "min_probability": 0.5,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.48273809523809524,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 0.0,
+      "min_probability": 0.65,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.6285714285714286,
+      "per_class_recall": {
+        "Benign": 0.2857142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 0.2,
+      "min_probability": 0.0,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.48214285714285715,
+      "per_class_recall": {
+        "Benign": 0.44642857142857145,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 0.2,
+      "min_probability": 0.5,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4767857142857143,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 0.2,
+      "min_probability": 0.65,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.6285714285714286,
+      "per_class_recall": {
+        "Benign": 0.2857142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 0.5,
+      "min_probability": 0.0,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.48214285714285715,
+      "per_class_recall": {
+        "Benign": 0.44642857142857145,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 1.0
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 0.5,
+      "min_probability": 0.5,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4767857142857143,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 0.5,
+      "min_probability": 0.65,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.6285714285714286,
+      "per_class_recall": {
+        "Benign": 0.2857142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 1.0,
+      "min_probability": 0.0,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.47380952380952385,
+      "per_class_recall": {
+        "Benign": 0.44642857142857145,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 1.0,
+      "min_probability": 0.5,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4767857142857143,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 1.0,
+      "min_probability": 0.65,
+      "accuracy": 0.5892857142857143,
+      "balanced_accuracy": 0.6345238095238095,
+      "per_class_recall": {
+        "Benign": 0.30357142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 1.5,
+      "min_probability": 0.0,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.4678571428571428,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 1.5,
+      "min_probability": 0.5,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4767857142857143,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_12",
+      "radius": 1.5,
+      "min_probability": 0.65,
+      "accuracy": 0.5892857142857143,
+      "balanced_accuracy": 0.6345238095238095,
+      "per_class_recall": {
+        "Benign": 0.30357142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 0.0,
+      "min_probability": 0.0,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.47380952380952385,
+      "per_class_recall": {
+        "Benign": 0.44642857142857145,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 0.0,
+      "min_probability": 0.5,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.4678571428571428,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 0.0,
+      "min_probability": 0.65,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.4678571428571428,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 0.2,
+      "min_probability": 0.0,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.4678571428571428,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 0.2,
+      "min_probability": 0.5,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4619047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 0.2,
+      "min_probability": 0.65,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4619047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 0.5,
+      "min_probability": 0.0,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.4678571428571428,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 0.5,
+      "min_probability": 0.5,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4619047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 0.5,
+      "min_probability": 0.65,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4619047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 1.0,
+      "min_probability": 0.0,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.4678571428571428,
+      "per_class_recall": {
+        "Benign": 0.42857142857142855,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 1.0,
+      "min_probability": 0.5,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4619047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 1.0,
+      "min_probability": 0.65,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4619047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 1.5,
+      "min_probability": 0.0,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4619047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 1.5,
+      "min_probability": 0.5,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4619047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_7_50",
+      "radius": 1.5,
+      "min_probability": 0.65,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.4619047619047619,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 0.0,
+      "min_probability": 0.0,
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.16666666666666666,
+      "per_class_recall": {
+        "Benign": 0.5,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 0.0,
+      "min_probability": 0.5,
+      "accuracy": 0.24107142857142858,
+      "balanced_accuracy": 0.16071428571428573,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 0.0,
+      "min_probability": 0.65,
+      "accuracy": 0.6428571428571429,
+      "balanced_accuracy": 0.6702380952380952,
+      "per_class_recall": {
+        "Benign": 0.4107142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 0.2,
+      "min_probability": 0.0,
+      "accuracy": 0.24107142857142858,
+      "balanced_accuracy": 0.16071428571428573,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 0.2,
+      "min_probability": 0.5,
+      "accuracy": 0.23214285714285715,
+      "balanced_accuracy": 0.15476190476190477,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 0.2,
+      "min_probability": 0.65,
+      "accuracy": 0.6339285714285714,
+      "balanced_accuracy": 0.6642857142857143,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 0.5,
+      "min_probability": 0.0,
+      "accuracy": 0.24107142857142858,
+      "balanced_accuracy": 0.16071428571428573,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 0.5,
+      "min_probability": 0.5,
+      "accuracy": 0.23214285714285715,
+      "balanced_accuracy": 0.15476190476190477,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 0.5,
+      "min_probability": 0.65,
+      "accuracy": 0.6339285714285714,
+      "balanced_accuracy": 0.6642857142857143,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 1.0,
+      "min_probability": 0.0,
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.16904761904761903,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 1.0,
+      "min_probability": 0.5,
+      "accuracy": 0.24107142857142858,
+      "balanced_accuracy": 0.1630952380952381,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 1.0,
+      "min_probability": 0.65,
+      "accuracy": 0.6339285714285714,
+      "balanced_accuracy": 0.6642857142857143,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 1.5,
+      "min_probability": 0.0,
+      "accuracy": 0.24107142857142858,
+      "balanced_accuracy": 0.1630952380952381,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 1.5,
+      "min_probability": 0.5,
+      "accuracy": 0.24107142857142858,
+      "balanced_accuracy": 0.1630952380952381,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.025
+      }
+    },
+    {
+      "strategy": "web_0.75_15_12",
+      "radius": 1.5,
+      "min_probability": 0.65,
+      "accuracy": 0.6339285714285714,
+      "balanced_accuracy": 0.6642857142857143,
+      "per_class_recall": {
+        "Benign": 0.39285714285714285,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 0.0,
+      "min_probability": 0.0,
+      "accuracy": 0.6160714285714286,
+      "balanced_accuracy": 0.5035714285714286,
+      "per_class_recall": {
+        "Benign": 0.5357142857142857,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 0.0,
+      "min_probability": 0.5,
+      "accuracy": 0.6071428571428571,
+      "balanced_accuracy": 0.4976190476190476,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 0.0,
+      "min_probability": 0.65,
+      "accuracy": 0.6696428571428571,
+      "balanced_accuracy": 0.6732142857142858,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 0.2,
+      "min_probability": 0.0,
+      "accuracy": 0.6071428571428571,
+      "balanced_accuracy": 0.4976190476190476,
+      "per_class_recall": {
+        "Benign": 0.5178571428571429,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 0.2,
+      "min_probability": 0.5,
+      "accuracy": 0.5982142857142857,
+      "balanced_accuracy": 0.4916666666666667,
+      "per_class_recall": {
+        "Benign": 0.5,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 0.2,
+      "min_probability": 0.65,
+      "accuracy": 0.6607142857142857,
+      "balanced_accuracy": 0.6672619047619048,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 0.5,
+      "min_probability": 0.0,
+      "accuracy": 0.5892857142857143,
+      "balanced_accuracy": 0.4857142857142857,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 0.5,
+      "min_probability": 0.5,
+      "accuracy": 0.5892857142857143,
+      "balanced_accuracy": 0.4857142857142857,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 0.5,
+      "min_probability": 0.65,
+      "accuracy": 0.6607142857142857,
+      "balanced_accuracy": 0.6672619047619048,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 1.0,
+      "min_probability": 0.0,
+      "accuracy": 0.5892857142857143,
+      "balanced_accuracy": 0.4857142857142857,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 1.0,
+      "min_probability": 0.5,
+      "accuracy": 0.5892857142857143,
+      "balanced_accuracy": 0.4857142857142857,
+      "per_class_recall": {
+        "Benign": 0.48214285714285715,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 1.0,
+      "min_probability": 0.65,
+      "accuracy": 0.6607142857142857,
+      "balanced_accuracy": 0.6672619047619048,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 1.5,
+      "min_probability": 0.0,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.4797619047619048,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 1.5,
+      "min_probability": 0.5,
+      "accuracy": 0.5803571428571429,
+      "balanced_accuracy": 0.4797619047619048,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.975
+      }
+    },
+    {
+      "strategy": "web_0.75_15_50",
+      "radius": 1.5,
+      "min_probability": 0.65,
+      "accuracy": 0.6607142857142857,
+      "balanced_accuracy": 0.6672619047619048,
+      "per_class_recall": {
+        "Benign": 0.4642857142857143,
+        "FTP Exploitation": 0.0,
+        "SQL Injection": 0.5625,
+        "XSS": 0.975
+      }
+    }
+  ],
+  "selected": {
+    "strategy": "web_0.75_15_50",
+    "radius": 0.0,
+    "min_probability": 0.65,
+    "accuracy": 0.6696428571428571,
+    "balanced_accuracy": 0.6732142857142858,
+    "per_class_recall": {
+      "Benign": 0.48214285714285715,
+      "FTP Exploitation": 0.0,
+      "SQL Injection": 0.5625,
+      "XSS": 0.975
+    }
+  },
+  "original_holdout": {
+    "baseline": {
+      "accuracy": 0.8018018018018018,
+      "balanced_accuracy": 0.7919241175137401,
+      "macro_f1": 0.7545727772605128,
+      "confusion_matrix": [
+        [
+          210,
+          7,
+          1,
+          4
+        ],
+        [
+          0,
+          35,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          66,
+          14
+        ],
+        [
+          1,
+          2,
+          58,
+          45
+        ]
+      ],
+      "per_class": {
+        "Benign": {
+          "precision": 0.995260663507109,
+          "recall": 0.9459459459459459,
+          "f1-score": 0.9699769053117783,
+          "support": 222.0
+        },
+        "FTP Exploitation": {
+          "precision": 0.7954545454545454,
+          "recall": 0.9722222222222222,
+          "f1-score": 0.875,
+          "support": 36.0
+        },
+        "SQL Injection": {
+          "precision": 0.528,
+          "recall": 0.825,
+          "f1-score": 0.6439024390243903,
+          "support": 80.0
+        },
+        "XSS": {
+          "precision": 0.703125,
+          "recall": 0.42452830188679247,
+          "f1-score": 0.5294117647058824,
+          "support": 106.0
+        },
+        "accuracy": 0.8018018018018018,
+        "macro avg": {
+          "precision": 0.7554600522404136,
+          "recall": 0.7919241175137401,
+          "f1-score": 0.7545727772605128,
+          "support": 444.0
+        },
+        "weighted avg": {
+          "precision": 0.8251249570606797,
+          "recall": 0.8018018018018018,
+          "f1-score": 0.7983439530630394,
+          "support": 444.0
+        }
+      }
+    },
+    "candidate": {
+      "accuracy": 0.8130630630630631,
+      "balanced_accuracy": 0.7980206031503201,
+      "macro_f1": 0.769649408606246,
+      "confusion_matrix": [
+        [
+          214,
+          5,
+          1,
+          2
+        ],
+        [
+          0,
+          35,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          65,
+          15
+        ],
+        [
+          1,
+          1,
+          57,
+          47
+        ]
+      ],
+      "per_class": {
+        "Benign": {
+          "precision": 0.9953488372093023,
+          "recall": 0.963963963963964,
+          "f1-score": 0.9794050343249427,
+          "support": 222.0
+        },
+        "FTP Exploitation": {
+          "precision": 0.8536585365853658,
+          "recall": 0.9722222222222222,
+          "f1-score": 0.9090909090909091,
+          "support": 36.0
+        },
+        "SQL Injection": {
+          "precision": 0.5284552845528455,
+          "recall": 0.8125,
+          "f1-score": 0.6403940886699507,
+          "support": 80.0
+        },
+        "XSS": {
+          "precision": 0.7230769230769231,
+          "recall": 0.44339622641509435,
+          "f1-score": 0.5497076023391813,
+          "support": 106.0
+        },
+        "accuracy": 0.8130630630630631,
+        "macro avg": {
+          "precision": 0.7751348953561092,
+          "recall": 0.7980206031503201,
+          "f1-score": 0.769649408606246,
+          "support": 444.0
+        },
+        "weighted avg": {
+          "precision": 0.834733616639459,
+          "recall": 0.8130630630630631,
+          "f1-score": 0.8100354128129713,
+          "support": 444.0
+        }
+      }
+    }
+  },
+  "later_holdout": {
+    "baseline": {
+      "accuracy": 0.3088235294117647,
+      "balanced_accuracy": 0.5,
+      "macro_f1": 0.21428571428571427,
+      "confusion_matrix": [
+        [
+          0,
+          9,
+          5,
+          20
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "Benign": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 34.0
+        },
+        "FTP Exploitation": {
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.2857142857142857,
+          "support": 3.0
+        },
+        "SQL Injection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 13.0
+        },
+        "XSS": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1-score": 0.5714285714285714,
+          "support": 18.0
+        },
+        "accuracy": 0.3088235294117647,
+        "macro avg": {
+          "precision": 0.14166666666666666,
+          "recall": 0.5,
+          "f1-score": 0.21428571428571427,
+          "support": 68.0
+        },
+        "weighted avg": {
+          "precision": 0.11323529411764706,
+          "recall": 0.3088235294117647,
+          "f1-score": 0.1638655462184874,
+          "support": 68.0
+        }
+      }
+    },
+    "candidate": {
+      "accuracy": 0.7352941176470589,
+      "balanced_accuracy": 0.8320135746606335,
+      "macro_f1": 0.7203463203463203,
+      "confusion_matrix": [
+        [
+          19,
+          3,
+          7,
+          5
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          10,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "Benign": {
+          "precision": 0.9047619047619048,
+          "recall": 0.5588235294117647,
+          "f1-score": 0.6909090909090909,
+          "support": 34.0
+        },
+        "FTP Exploitation": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 3.0
+        },
+        "SQL Injection": {
+          "precision": 0.5882352941176471,
+          "recall": 0.7692307692307693,
+          "f1-score": 0.6666666666666666,
+          "support": 13.0
+        },
+        "XSS": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1-score": 0.8571428571428571,
+          "support": 18.0
+        },
+        "accuracy": 0.7352941176470589,
+        "macro avg": {
+          "precision": 0.685749299719888,
+          "recall": 0.8320135746606335,
+          "f1-score": 0.7203463203463203,
+          "support": 68.0
+        },
+        "weighted avg": {
+          "precision": 0.7854259350799143,
+          "recall": 0.7352941176470589,
+          "f1-score": 0.7292080468551057,
+          "support": 68.0
+        }
+      }
+    }
+  },
+  "later_service_constraint": {
+    "accuracy": 0.36764705882352944,
+    "balanced_accuracy": 0.5769230769230769,
+    "macro_f1": 0.37710437710437705,
+    "confusion_matrix": [
+      [
+        0,
+        3,
+        10,
+        21
+      ],
+      [
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        9
+      ],
+      [
+        0,
+        0,
+        0,
+        18
+      ]
+    ],
+    "per_class": {
+      "Benign": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 34.0
+      },
+      "FTP Exploitation": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 3.0
+      },
+      "SQL Injection": {
+        "precision": 0.2857142857142857,
+        "recall": 0.3076923076923077,
+        "f1-score": 0.2962962962962963,
+        "support": 13.0
+      },
+      "XSS": {
+        "precision": 0.375,
+        "recall": 1.0,
+        "f1-score": 0.5454545454545454,
+        "support": 18.0
+      },
+      "accuracy": 0.36764705882352944,
+      "macro avg": {
+        "precision": 0.2901785714285714,
+        "recall": 0.5769230769230769,
+        "f1-score": 0.37710437710437705,
+        "support": 68.0
+      },
+      "weighted avg": {
+        "precision": 0.1759453781512605,
+        "recall": 0.36764705882352944,
+        "f1-score": 0.23044167161814216,
+        "support": 68.0
+      }
+    }
+  },
+  "original_nonregression": false
+}

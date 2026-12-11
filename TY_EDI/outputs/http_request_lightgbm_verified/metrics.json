@@ -1,0 +1,245 @@
+{
+  "model": "LightGBM",
+  "classes": [
+    "Benign",
+    "SQL Injection",
+    "XSS"
+  ],
+  "groups": {
+    "train": "WAMM DS-Augmented-v2 request archive",
+    "validation": "CICIDS2017 Thursday recording, corrected flow annotations",
+    "test": "ECML/PKDD web traffic challenge request collection"
+  },
+  "counts": {
+    "train": {
+      "Benign": 24000,
+      "SQL Injection": 24000,
+      "XSS": 2888
+    },
+    "validation": {
+      "XSS": 18,
+      "SQL Injection": 13,
+      "Benign": 62
+    },
+    "test": {
+      "SQL Injection": 2239,
+      "XSS": 1786,
+      "Benign": 10318
+    }
+  },
+  "validation_label_join": {
+    "matched_flows": 1394,
+    "unassigned_requests": 67
+  },
+  "cross_source_duplicate_rows_removed": {
+    "train": 0,
+    "test": 0
+  },
+  "selection": {
+    "features": [
+      "punctuation_39",
+      "punctuation_34",
+      "punctuation_60",
+      "punctuation_62",
+      "punctuation_61",
+      "punctuation_40",
+      "punctuation_41",
+      "punctuation_59",
+      "punctuation_47",
+      "punctuation_92",
+      "punctuation_37",
+      "punctuation_58",
+      "sql_vocabulary_count",
+      "web_vocabulary_count",
+      "markup_token_count",
+      "expression_operator_count",
+      "quoted_value_count",
+      "header_sql_vocabulary_max",
+      "header_web_vocabulary_max",
+      "header_markup_max",
+      "header_expression_operator_max"
+    ],
+    "leaves": 15,
+    "rounds": 85,
+    "validation_macro_f1": 0.328009768009768
+  },
+  "validation_trials": [
+    {
+      "features": [
+        "request_target_length",
+        "parameter_count",
+        "body_length",
+        "is_post",
+        "argument_length",
+        "digit_fraction",
+        "punctuation_39",
+        "punctuation_34",
+        "punctuation_60",
+        "punctuation_62",
+        "punctuation_61",
+        "punctuation_40",
+        "punctuation_41",
+        "punctuation_59",
+        "punctuation_47",
+        "punctuation_92",
+        "punctuation_37",
+        "punctuation_58"
+      ],
+      "leaves": 15,
+      "rounds": 85,
+      "validation_macro_f1": 0.24612403100775193
+    },
+    {
+      "features": [
+        "request_target_length",
+        "parameter_count",
+        "body_length",
+        "is_post",
+        "argument_length",
+        "digit_fraction",
+        "punctuation_39",
+        "punctuation_34",
+        "punctuation_60",
+        "punctuation_62",
+        "punctuation_61",
+        "punctuation_40",
+        "punctuation_41",
+        "punctuation_59",
+        "punctuation_47",
+        "punctuation_92",
+        "punctuation_37",
+        "punctuation_58",
+        "sql_vocabulary_count",
+        "web_vocabulary_count",
+        "markup_token_count",
+        "expression_operator_count",
+        "quoted_value_count",
+        "header_sql_vocabulary_max",
+        "header_web_vocabulary_max",
+        "header_markup_max",
+        "header_expression_operator_max"
+      ],
+      "leaves": 15,
+      "rounds": 85,
+      "validation_macro_f1": 0.267911877394636
+    },
+    {
+      "features": [
+        "request_target_length",
+        "parameter_count",
+        "body_length",
+        "is_post",
+        "argument_length",
+        "digit_fraction",
+        "punctuation_39",
+        "punctuation_34",
+        "punctuation_60",
+        "punctuation_62",
+        "punctuation_61",
+        "punctuation_40",
+        "punctuation_41",
+        "punctuation_59",
+        "punctuation_47",
+        "punctuation_92",
+        "punctuation_37",
+        "punctuation_58",
+        "sql_vocabulary_count",
+        "web_vocabulary_count",
+        "markup_token_count",
+        "expression_operator_count",
+        "quoted_value_count",
+        "header_sql_vocabulary_max",
+        "header_web_vocabulary_max",
+        "header_markup_max",
+        "header_expression_operator_max"
+      ],
+      "leaves": 31,
+      "rounds": 85,
+      "validation_macro_f1": 0.22827110912786952
+    },
+    {
+      "features": [
+        "punctuation_39",
+        "punctuation_34",
+        "punctuation_60",
+        "punctuation_62",
+        "punctuation_61",
+        "punctuation_40",
+        "punctuation_41",
+        "punctuation_59",
+        "punctuation_47",
+        "punctuation_92",
+        "punctuation_37",
+        "punctuation_58",
+        "sql_vocabulary_count",
+        "web_vocabulary_count",
+        "markup_token_count",
+        "expression_operator_count",
+        "quoted_value_count",
+        "header_sql_vocabulary_max",
+        "header_web_vocabulary_max",
+        "header_markup_max",
+        "header_expression_operator_max"
+      ],
+      "leaves": 15,
+      "rounds": 85,
+      "validation_macro_f1": 0.328009768009768
+    }
+  ],
+  "test": {
+    "accuracy": 0.5667573032141114,
+    "balanced_accuracy": 0.4682424322929313,
+    "macro_f1": 0.4504471828480551,
+    "confusion_matrix": [
+      [
+        6584,
+        3334,
+        400
+      ],
+      [
+        632,
+        869,
+        738
+      ],
+      [
+        712,
+        398,
+        676
+      ]
+    ],
+    "per_class": {
+      "Benign": {
+        "precision": 0.8304742684157417,
+        "recall": 0.6381081604962202,
+        "f1-score": 0.7216924257371479,
+        "support": 10318.0
+      },
+      "SQL Injection": {
+        "precision": 0.18887198435122798,
+        "recall": 0.3881196962929879,
+        "f1-score": 0.254093567251462,
+        "support": 2239.0
+      },
+      "XSS": {
+        "precision": 0.37265711135611906,
+        "recall": 0.3784994400895857,
+        "f1-score": 0.37555555555555553,
+        "support": 1786.0
+      },
+      "accuracy": 0.5667573032141114,
+      "macro avg": {
+        "precision": 0.4640011213743629,
+        "recall": 0.4682424322929313,
+        "f1-score": 0.4504471828480551,
+        "support": 14343.0
+      },
+      "weighted avg": {
+        "precision": 0.6733098706935821,
+        "recall": 0.5667573032141114,
+        "f1-score": 0.6055971671236239,
+        "support": 14343.0
+      }
+    }
+  },
+  "model_sha256": "d4b431b261db88b3c163686291ffb63b994209232d44e856902d5d0288913491"
+}

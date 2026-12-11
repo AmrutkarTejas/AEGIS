@@ -1,0 +1,2268 @@
+{
+  "baseline": "models\\independent_capture_80_18\\lightgbm.txt",
+  "baseline_sha256": "2c31ec82152f3d9d574e20b766da6e45caaf49b23dd50666550a40b9e8d345da",
+  "classes": [
+    "Benign",
+    "FTP Exploitation",
+    "SQL Injection",
+    "XSS"
+  ],
+  "recording_groups": {
+    "train": [
+      "UNSW-NB15 February recording"
+    ],
+    "validation": [
+      "DARPA IDEVAL 1998 week 3 Wednesday",
+      "Berkat Enriched CICIDS2017 Web Attacks"
+    ],
+    "test": [
+      "UNSW-NB15 January recording"
+    ]
+  },
+  "later_test_groups": [
+    "Corrected CICIDS2017 Thursday",
+    "DARPA IDEVAL week 2 Friday"
+  ],
+  "validation_baseline": {
+    "accuracy": 0.22046761732974848,
+    "balanced_accuracy": 0.3912265532893509,
+    "macro_f1": 0.14584080887018888,
+    "confusion_matrix": [
+      [
+        1410,
+        4215,
+        883,
+        4030
+      ],
+      [
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        4976,
+        1158,
+        5025,
+        653
+      ],
+      [
+        3,
+        127,
+        6860,
+        40
+      ]
+    ],
+    "per_class": {
+      "Benign": {
+        "precision": 0.22069181405540772,
+        "recall": 0.13380148035680395,
+        "f1-score": 0.1665977432504283,
+        "support": 10538.0
+      },
+      "FTP Exploitation": {
+        "precision": 0.0005451571869889151,
+        "recall": 1.0,
+        "f1-score": 0.0010897203051216855,
+        "support": 3.0
+      },
+      "SQL Injection": {
+        "precision": 0.393562030075188,
+        "recall": 0.4254148323738571,
+        "f1-score": 0.40886899918633035,
+        "support": 11812.0
+      },
+      "XSS": {
+        "precision": 0.008469193309337285,
+        "recall": 0.005689900426742532,
+        "f1-score": 0.006806772738875181,
+        "support": 7030.0
+      },
+      "accuracy": 0.22046761732974848,
+      "macro avg": {
+        "precision": 0.15581704865673046,
+        "recall": 0.3912265532893509,
+        "f1-score": 0.14584080887018888,
+        "support": 29383.0
+      },
+      "weighted avg": {
+        "precision": 0.23938825512031472,
+        "recall": 0.22046761732974848,
+        "f1-score": 0.22574354280628783,
+        "support": 29383.0
+      }
+    }
+  },
+  "validation_trials": [
+    {
+      "strategy": "baseline_subtype_calibration",
+      "features": [],
+      "threshold": 0.25,
+      "passes_validation": false,
+      "accuracy": 0.28291869448320456,
+      "balanced_accuracy": 0.5288273259924727,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.9815078236130867
+      }
+    },
+    {
+      "strategy": "baseline_subtype_calibration",
+      "features": [],
+      "threshold": 0.35,
+      "passes_validation": false,
+      "accuracy": 0.28291869448320456,
+      "balanced_accuracy": 0.5288273259924727,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.9815078236130867
+      }
+    },
+    {
+      "strategy": "baseline_subtype_calibration",
+      "features": [],
+      "threshold": 0.45,
+      "passes_validation": false,
+      "accuracy": 0.2134567607119763,
+      "balanced_accuracy": 0.3872984891994532,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.40543515069420927,
+        "XSS": 0.00995732574679943
+      }
+    },
+    {
+      "strategy": "baseline_subtype_calibration",
+      "features": [],
+      "threshold": 0.5,
+      "passes_validation": false,
+      "accuracy": 0.22046761732974848,
+      "balanced_accuracy": 0.3912265532893509,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.4254148323738571,
+        "XSS": 0.005689900426742532
+      }
+    },
+    {
+      "strategy": "baseline_subtype_calibration",
+      "features": [],
+      "threshold": 0.55,
+      "passes_validation": false,
+      "accuracy": 0.22271381411019978,
+      "balanced_accuracy": 0.3921339411520206,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.4338807991872672,
+        "XSS": 0.0008534850640113798
+      }
+    },
+    {
+      "strategy": "baseline_subtype_calibration",
+      "features": [],
+      "threshold": 0.65,
+      "passes_validation": false,
+      "accuracy": 0.2356124289555185,
+      "balanced_accuracy": 0.40008345990455857,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.46639011175076195,
+        "XSS": 0.0001422475106685633
+      }
+    },
+    {
+      "strategy": "baseline_subtype_calibration",
+      "features": [],
+      "threshold": 0.75,
+      "passes_validation": false,
+      "accuracy": 0.24133002076030358,
+      "balanced_accuracy": 0.4036247690055572,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.48069759566542497,
+        "XSS": 0.0
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.25,
+      "passes_validation": false,
+      "accuracy": 0.28291869448320456,
+      "balanced_accuracy": 0.5288273259924727,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.9815078236130867
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.35,
+      "passes_validation": false,
+      "accuracy": 0.2829527277677569,
+      "balanced_accuracy": 0.5288484909095061,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 8.465966813410092e-05,
+        "XSS": 0.9815078236130867
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.45,
+      "passes_validation": false,
+      "accuracy": 0.28342919375148895,
+      "balanced_accuracy": 0.5289000514172041,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0027091093802912294,
+        "XSS": 0.9790896159317212
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.5,
+      "passes_validation": false,
+      "accuracy": 0.28342919375148895,
+      "balanced_accuracy": 0.5289000514172041,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0027091093802912294,
+        "XSS": 0.9790896159317212
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.55,
+      "passes_validation": false,
+      "accuracy": 0.28431405914984853,
+      "balanced_accuracy": 0.5294503392600758,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.004910260751777853,
+        "XSS": 0.9790896159317212
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.65,
+      "passes_validation": false,
+      "accuracy": 0.2113807303542865,
+      "balanced_accuracy": 0.38524439034682645,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.4047578733491365,
+        "XSS": 0.0024182076813655763
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.75,
+      "passes_validation": false,
+      "accuracy": 0.2113126637851819,
+      "balanced_accuracy": 0.3851588696308586,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.4048425330172706,
+        "XSS": 0.001991465149359886
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.25,
+      "passes_validation": false,
+      "accuracy": 0.28291869448320456,
+      "balanced_accuracy": 0.5288273259924727,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.9815078236130867
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.35,
+      "passes_validation": false,
+      "accuracy": 0.28291869448320456,
+      "balanced_accuracy": 0.5288129290318391,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 8.465966813410092e-05,
+        "XSS": 0.9813655761024183
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.45,
+      "passes_validation": false,
+      "accuracy": 0.2827485280604431,
+      "balanced_accuracy": 0.5286351196435033,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 8.465966813410092e-05,
+        "XSS": 0.9806543385490754
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.5,
+      "passes_validation": false,
+      "accuracy": 0.2824762617840248,
+      "balanced_accuracy": 0.5283506246221662,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 8.465966813410092e-05,
+        "XSS": 0.9795163584637269
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.55,
+      "passes_validation": false,
+      "accuracy": 0.28332709389783206,
+      "balanced_accuracy": 0.5287933657842027,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0027091093802912294,
+        "XSS": 0.9786628733997155
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.65,
+      "passes_validation": false,
+      "accuracy": 0.28393969301977334,
+      "balanced_accuracy": 0.5290591586057372,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.004910260751777853,
+        "XSS": 0.977524893314367
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.75,
+      "passes_validation": false,
+      "accuracy": 0.2087261341592077,
+      "balanced_accuracy": 0.38342076329060815,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.3991703352522858,
+        "XSS": 0.0007112375533428165
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.25,
+      "passes_validation": false,
+      "accuracy": 0.28291869448320456,
+      "balanced_accuracy": 0.5288273259924727,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.9815078236130867
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.35,
+      "passes_validation": false,
+      "accuracy": 0.28240819521492017,
+      "balanced_accuracy": 0.528279500866832,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 8.465966813410092e-05,
+        "XSS": 0.9792318634423898
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.45,
+      "passes_validation": false,
+      "accuracy": 0.28210189565394955,
+      "balanced_accuracy": 0.5279594439678277,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 8.465966813410092e-05,
+        "XSS": 0.9779516358463727
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.5,
+      "passes_validation": false,
+      "accuracy": 0.282033829084845,
+      "balanced_accuracy": 0.5278883202124934,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 8.465966813410092e-05,
+        "XSS": 0.9776671408250356
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.55,
+      "passes_validation": false,
+      "accuracy": 0.28305482762141376,
+      "balanced_accuracy": 0.5285088707628656,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0027091093802912294,
+        "XSS": 0.977524893314367
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.65,
+      "passes_validation": false,
+      "accuracy": 0.20838580131368478,
+      "balanced_accuracy": 0.3832091141202729,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.3983237385709448,
+        "XSS": 0.0007112375533428165
+      }
+    },
+    {
+      "strategy": "packet_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second"
+      ],
+      "threshold": 0.75,
+      "passes_validation": false,
+      "accuracy": 0.20882823401286457,
+      "balanced_accuracy": 0.38348425804170877,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.3994243142566881,
+        "XSS": 0.0007112375533428165
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.25,
+      "passes_validation": false,
+      "accuracy": 0.28686655549127044,
+      "balanced_accuracy": 0.5312824563683616,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.009820521503555706,
+        "XSS": 0.9815078236130867
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.35,
+      "passes_validation": false,
+      "accuracy": 0.2893850185481401,
+      "balanced_accuracy": 0.5328054693469416,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.016339315949881476,
+        "XSS": 0.981081081081081
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.45,
+      "passes_validation": false,
+      "accuracy": 0.2874451213286594,
+      "balanced_accuracy": 0.5286332951855058,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.028953606501862513,
+        "XSS": 0.951778093883357
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.5,
+      "passes_validation": false,
+      "accuracy": 0.06336997583636797,
+      "balanced_accuracy": 0.293658868908301,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.033863867253640365,
+        "XSS": 0.006970128022759601
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.55,
+      "passes_validation": false,
+      "accuracy": 0.06588843889323759,
+      "balanced_accuracy": 0.29522507276878185,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.040128682695563835,
+        "XSS": 0.006970128022759601
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.65,
+      "passes_validation": false,
+      "accuracy": 0.0684749685192118,
+      "balanced_accuracy": 0.29677601862079533,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0469014561462919,
+        "XSS": 0.006401137980085348
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.75,
+      "passes_validation": true,
+      "accuracy": 0.23874349113432938,
+      "balanced_accuracy": 0.4026353046182548,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.470623095157467,
+        "XSS": 0.006116642958748222
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.25,
+      "passes_validation": false,
+      "accuracy": 0.28935098526358777,
+      "balanced_accuracy": 0.5327843044299081,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.016254656281747375,
+        "XSS": 0.981081081081081
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.35,
+      "passes_validation": false,
+      "accuracy": 0.2842119592961917,
+      "balanced_accuracy": 0.526622628067321,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.020910938029122927,
+        "XSS": 0.951778093883357
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.45,
+      "passes_validation": false,
+      "accuracy": 0.0636762753973386,
+      "balanced_accuracy": 0.2938493531616027,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.034625804266847277,
+        "XSS": 0.006970128022759601
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.5,
+      "passes_validation": false,
+      "accuracy": 0.06428887451927985,
+      "balanced_accuracy": 0.2942303216682062,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.036149678293261094,
+        "XSS": 0.006970128022759601
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.55,
+      "passes_validation": false,
+      "accuracy": 0.06687540414525406,
+      "balanced_accuracy": 0.29583885536275406,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.04258381307145276,
+        "XSS": 0.006970128022759601
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.65,
+      "passes_validation": false,
+      "accuracy": 0.06976823333219889,
+      "balanced_accuracy": 0.29756588850743565,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.050203183203521844,
+        "XSS": 0.006258890469416785
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.75,
+      "passes_validation": false,
+      "accuracy": 0.07153796412891808,
+      "balanced_accuracy": 0.2985944793900109,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.055028784287165594,
+        "XSS": 0.0055476529160739686
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.25,
+      "passes_validation": false,
+      "accuracy": 0.29084844978388863,
+      "balanced_accuracy": 0.5337587516612841,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.019725702675245513,
+        "XSS": 0.9815078236130867
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.35,
+      "passes_validation": false,
+      "accuracy": 0.29125684919851613,
+      "balanced_accuracy": 0.5339695397837856,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.020995597697257028,
+        "XSS": 0.981081081081081
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.45,
+      "passes_validation": false,
+      "accuracy": 0.2855392573937311,
+      "balanced_accuracy": 0.5274480598316285,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.02421266508635286,
+        "XSS": 0.951778093883357
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.5,
+      "passes_validation": false,
+      "accuracy": 0.2866283224994044,
+      "balanced_accuracy": 0.5281253371767013,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.02692177446664409,
+        "XSS": 0.951778093883357
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.55,
+      "passes_validation": false,
+      "accuracy": 0.2875472211823163,
+      "balanced_accuracy": 0.5286967899366064,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.029207585506264816,
+        "XSS": 0.951778093883357
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.65,
+      "passes_validation": false,
+      "accuracy": 0.2905081169383657,
+      "balanced_accuracy": 0.5304805498759887,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.036911615306468,
+        "XSS": 0.9512091038406828
+      }
+    },
+    {
+      "strategy": "directional_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.75,
+      "passes_validation": false,
+      "accuracy": 0.06963210019398972,
+      "balanced_accuracy": 0.29749562579993516,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.049779884862851335,
+        "XSS": 0.006401137980085348
+      }
+    },
+    {
+      "strategy": "size_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.25,
+      "passes_validation": false,
+      "accuracy": 0.2863220229384338,
+      "balanced_accuracy": 0.5309438176958252,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.008465966813410091,
+        "XSS": 0.9815078236130867
+      }
+    },
+    {
+      "strategy": "size_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.35,
+      "passes_validation": false,
+      "accuracy": 0.28986148453187216,
+      "balanced_accuracy": 0.533101778185411,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.01752455130375889,
+        "XSS": 0.981081081081081
+      }
+    },
+    {
+      "strategy": "size_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.45,
+      "passes_validation": false,
+      "accuracy": 0.29292448014157846,
+      "balanced_accuracy": 0.5350066207184283,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.02514392143582797,
+        "XSS": 0.981081081081081
+      }
+    },
+    {
+      "strategy": "size_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.5,
+      "passes_validation": false,
+      "accuracy": 0.29431984480822243,
+      "balanced_accuracy": 0.5358743823168028,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.02861496782932611,
+        "XSS": 0.981081081081081
+      }
+    },
+    {
+      "strategy": "size_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.55,
+      "passes_validation": false,
+      "accuracy": 0.06228091073069462,
+      "balanced_accuracy": 0.2929527976419609,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.031324077209617336,
+        "XSS": 0.006685633001422475
+      }
+    },
+    {
+      "strategy": "size_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.65,
+      "passes_validation": false,
+      "accuracy": 0.06568423918592384,
+      "balanced_accuracy": 0.29506928934531346,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.03979004402302743,
+        "XSS": 0.006685633001422475
+      }
+    },
+    {
+      "strategy": "size_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.75,
+      "passes_validation": false,
+      "accuracy": 0.23847122485791103,
+      "balanced_accuracy": 0.4024083974394521,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.47028445648493056,
+        "XSS": 0.0055476529160739686
+      }
+    },
+    {
+      "strategy": "size_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.25,
+      "passes_validation": false,
+      "accuracy": 0.28826192015791446,
+      "balanced_accuracy": 0.5321358210061025,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.013376227565187944,
+        "XSS": 0.9813655761024183
+      }
+    },
+    {
+      "strategy": "size_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.35,
+      "passes_validation": false,
+      "accuracy": 0.29084844978388863,
+      "balanced_accuracy": 0.5337155607793832,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.019979681679647816,
+        "XSS": 0.981081081081081
+      }
+    },
+    {
+      "strategy": "size_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.45,
+      "passes_validation": false,
+      "accuracy": 0.29108668277575467,
+      "balanced_accuracy": 0.5338637151986179,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.020572299356586523,
+        "XSS": 0.981081081081081
+      }
+    },
+    {
+      "strategy": "size_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.5,
+      "passes_validation": false,
+      "accuracy": 0.2918694483204574,
+      "balanced_accuracy": 0.534350508290389,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.022519471723670845,
+        "XSS": 0.981081081081081
+      }
+    },
+    {
+      "strategy": "size_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.55,
+      "passes_validation": false,
+      "accuracy": 0.2930606132797876,
+      "balanced_accuracy": 0.5350624864652951,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.025651879444632576,
+        "XSS": 0.980796586059744
+      }
+    },
+    {
+      "strategy": "size_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.65,
+      "passes_validation": false,
+      "accuracy": 0.06360820882823401,
+      "balanced_accuracy": 0.2937782294062684,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.034625804266847277,
+        "XSS": 0.006685633001422475
+      }
+    },
+    {
+      "strategy": "size_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.75,
+      "passes_validation": false,
+      "accuracy": 0.06881530136473471,
+      "balanced_accuracy": 0.2969588738698633,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.047917372163901115,
+        "XSS": 0.006116642958748222
+      }
+    },
+    {
+      "strategy": "size_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.25,
+      "passes_validation": false,
+      "accuracy": 0.28812578701970526,
+      "balanced_accuracy": 0.532065558298602,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.01295292922451744,
+        "XSS": 0.9815078236130867
+      }
+    },
+    {
+      "strategy": "size_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.35,
+      "passes_validation": false,
+      "accuracy": 0.29081441649933637,
+      "balanced_accuracy": 0.5337375867442505,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.019641043007111413,
+        "XSS": 0.9815078236130867
+      }
+    },
+    {
+      "strategy": "size_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.45,
+      "passes_validation": false,
+      "accuracy": 0.2909505496375455,
+      "balanced_accuracy": 0.5337790555304838,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.02023366068405012,
+        "XSS": 0.981081081081081
+      }
+    },
+    {
+      "strategy": "size_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.5,
+      "passes_validation": false,
+      "accuracy": 0.29139298233672534,
+      "balanced_accuracy": 0.5340541994519197,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.02133423636979343,
+        "XSS": 0.981081081081081
+      }
+    },
+    {
+      "strategy": "size_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.55,
+      "passes_validation": false,
+      "accuracy": 0.2915291154749345,
+      "balanced_accuracy": 0.5341388591200538,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.021672875042329835,
+        "XSS": 0.981081081081081
+      }
+    },
+    {
+      "strategy": "size_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.65,
+      "passes_validation": false,
+      "accuracy": 0.29346901269441517,
+      "balanced_accuracy": 0.5353452593909647,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.026498476125973586,
+        "XSS": 0.981081081081081
+      }
+    },
+    {
+      "strategy": "size_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "forward_minus_reverse_bytes_per_packet"
+      ],
+      "threshold": 0.75,
+      "passes_validation": false,
+      "accuracy": 0.06340400912092026,
+      "balanced_accuracy": 0.2935936520615328,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.034456484930579075,
+        "XSS": 0.006116642958748222
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.25,
+      "passes_validation": false,
+      "accuracy": 0.28291869448320456,
+      "balanced_accuracy": 0.5288273259924727,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.9815078236130867
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.35,
+      "passes_validation": false,
+      "accuracy": 0.28291869448320456,
+      "balanced_accuracy": 0.5288273259924727,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.9815078236130867
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.45,
+      "passes_validation": false,
+      "accuracy": 0.28513085797910354,
+      "balanced_accuracy": 0.5300014881507812,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.006688113782593972,
+        "XSS": 0.9795163584637269
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.5,
+      "passes_validation": false,
+      "accuracy": 0.28513085797910354,
+      "balanced_accuracy": 0.5300014881507812,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.006688113782593972,
+        "XSS": 0.9795163584637269
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.55,
+      "passes_validation": false,
+      "accuracy": 0.2861518565156723,
+      "balanced_accuracy": 0.5304780690948172,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.01015916017609211,
+        "XSS": 0.9779516358463727
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.65,
+      "passes_validation": false,
+      "accuracy": 0.052955790763366574,
+      "balanced_accuracy": 0.28672170155576654,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.010667118184896716,
+        "XSS": 0.0024182076813655763
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_4_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.75,
+      "passes_validation": false,
+      "accuracy": 0.05537215396657932,
+      "balanced_accuracy": 0.2882100137045132,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.01676261429055198,
+        "XSS": 0.002275960170697013
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.25,
+      "passes_validation": false,
+      "accuracy": 0.28291869448320456,
+      "balanced_accuracy": 0.5288273259924727,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.9815078236130867
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.35,
+      "passes_validation": false,
+      "accuracy": 0.2828846611986523,
+      "balanced_accuracy": 0.5287773671541719,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 8.465966813410092e-05,
+        "XSS": 0.9812233285917497
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.45,
+      "passes_validation": false,
+      "accuracy": 0.2827485280604431,
+      "balanced_accuracy": 0.5285775318009689,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.00042329834067050457,
+        "XSS": 0.9800853485064012
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.5,
+      "passes_validation": false,
+      "accuracy": 0.28230609536126333,
+      "balanced_accuracy": 0.528115227391296,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.00042329834067050457,
+        "XSS": 0.9782361308677098
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.55,
+      "passes_validation": false,
+      "accuracy": 0.2837014600279073,
+      "balanced_accuracy": 0.5289541950684034,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.004063664070436844,
+        "XSS": 0.9779516358463727
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.65,
+      "passes_validation": false,
+      "accuracy": 0.2771330361093149,
+      "balanced_accuracy": 0.5218316073872401,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.005587538096850661,
+        "XSS": 0.9479374110953058
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_8_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.75,
+      "passes_validation": false,
+      "accuracy": 0.06602457203144675,
+      "balanced_accuracy": 0.2947914418541058,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.04351506942092787,
+        "XSS": 0.001849217638691323
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.25,
+      "passes_validation": false,
+      "accuracy": 0.2828846611986523,
+      "balanced_accuracy": 0.5287917641148056,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0,
+        "XSS": 0.9813655761024183
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.35,
+      "passes_validation": false,
+      "accuracy": 0.2828846611986523,
+      "balanced_accuracy": 0.5287629701935384,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.00016931933626820184,
+        "XSS": 0.981081081081081
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.45,
+      "passes_validation": false,
+      "accuracy": 0.2827485280604431,
+      "balanced_accuracy": 0.5285775318009689,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.00042329834067050457,
+        "XSS": 0.9800853485064012
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.5,
+      "passes_validation": false,
+      "accuracy": 0.28373549331245956,
+      "balanced_accuracy": 0.5291769174343075,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.002963088384693532,
+        "XSS": 0.9799431009957326
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.55,
+      "passes_validation": false,
+      "accuracy": 0.2767246366946874,
+      "balanced_accuracy": 0.5217359949498076,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.0036403657297663394,
+        "XSS": 0.94950213371266
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.65,
+      "passes_validation": false,
+      "accuracy": 0.2771670693938672,
+      "balanced_accuracy": 0.5218671692649073,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.005587538096850661,
+        "XSS": 0.9480796586059744
+      }
+    },
+    {
+      "strategy": "timing_lightgbm_15_leaves",
+      "features": [
+        "duration_s",
+        "forward_packets",
+        "reverse_packets",
+        "reverse_fraction",
+        "packets_per_second",
+        "log_forward_reverse_iat_ratio"
+      ],
+      "threshold": 0.75,
+      "passes_validation": false,
+      "accuracy": 0.05955824796651125,
+      "balanced_accuracy": 0.29082769546027043,
+      "class_recall": {
+        "Benign": 0.13380148035680395,
+        "FTP Exploitation": 1.0,
+        "SQL Injection": 0.027091093802912292,
+        "XSS": 0.0024182076813655763
+      }
+    }
+  ],
+  "selected": {
+    "strategy": "directional_lightgbm_4_leaves",
+    "features": [
+      "duration_s",
+      "forward_packets",
+      "reverse_packets",
+      "reverse_fraction",
+      "packets_per_second",
+      "forward_minus_reverse_bytes_per_packet",
+      "log_forward_reverse_iat_ratio"
+    ],
+    "threshold": 0.75,
+    "passes_validation": true,
+    "accuracy": 0.23874349113432938,
+    "balanced_accuracy": 0.4026353046182548,
+    "class_recall": {
+      "Benign": 0.13380148035680395,
+      "FTP Exploitation": 1.0,
+      "SQL Injection": 0.470623095157467,
+      "XSS": 0.006116642958748222
+    }
+  },
+  "original_holdout": {
+    "baseline": {
+      "accuracy": 0.8018018018018018,
+      "balanced_accuracy": 0.7919241175137401,
+      "macro_f1": 0.7545727772605128,
+      "confusion_matrix": [
+        [
+          210,
+          7,
+          1,
+          4
+        ],
+        [
+          0,
+          35,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          66,
+          14
+        ],
+        [
+          1,
+          2,
+          58,
+          45
+        ]
+      ],
+      "per_class": {
+        "Benign": {
+          "precision": 0.995260663507109,
+          "recall": 0.9459459459459459,
+          "f1-score": 0.9699769053117783,
+          "support": 222.0
+        },
+        "FTP Exploitation": {
+          "precision": 0.7954545454545454,
+          "recall": 0.9722222222222222,
+          "f1-score": 0.875,
+          "support": 36.0
+        },
+        "SQL Injection": {
+          "precision": 0.528,
+          "recall": 0.825,
+          "f1-score": 0.6439024390243903,
+          "support": 80.0
+        },
+        "XSS": {
+          "precision": 0.703125,
+          "recall": 0.42452830188679247,
+          "f1-score": 0.5294117647058824,
+          "support": 106.0
+        },
+        "accuracy": 0.8018018018018018,
+        "macro avg": {
+          "precision": 0.7554600522404136,
+          "recall": 0.7919241175137401,
+          "f1-score": 0.7545727772605128,
+          "support": 444.0
+        },
+        "weighted avg": {
+          "precision": 0.8251249570606797,
+          "recall": 0.8018018018018018,
+          "f1-score": 0.7983439530630394,
+          "support": 444.0
+        }
+      }
+    },
+    "refinement": {
+      "accuracy": 0.8018018018018018,
+      "balanced_accuracy": 0.8018887401552496,
+      "macro_f1": 0.7434481796616809,
+      "confusion_matrix": [
+        [
+          210,
+          7,
+          2,
+          3
+        ],
+        [
+          0,
+          35,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          79,
+          1
+        ],
+        [
+          1,
+          2,
+          71,
+          32
+        ]
+      ],
+      "per_class": {
+        "Benign": {
+          "precision": 0.995260663507109,
+          "recall": 0.9459459459459459,
+          "f1-score": 0.9699769053117783,
+          "support": 222.0
+        },
+        "FTP Exploitation": {
+          "precision": 0.7954545454545454,
+          "recall": 0.9722222222222222,
+          "f1-score": 0.875,
+          "support": 36.0
+        },
+        "SQL Injection": {
+          "precision": 0.5163398692810458,
+          "recall": 0.9875,
+          "f1-score": 0.6781115879828327,
+          "support": 80.0
+        },
+        "XSS": {
+          "precision": 0.8888888888888888,
+          "recall": 0.3018867924528302,
+          "f1-score": 0.4507042253521127,
+          "support": 106.0
+        },
+        "accuracy": 0.8018018018018018,
+        "macro avg": {
+          "precision": 0.7989859917828972,
+          "recall": 0.8018887401552496,
+          "f1-score": 0.7434481796616809,
+          "support": 444.0
+        },
+        "weighted avg": {
+          "precision": 0.8673730691433507,
+          "recall": 0.8018018018018018,
+          "f1-score": 0.7857172250116337,
+          "support": 444.0
+        }
+      }
+    }
+  },
+  "later_holdout": {
+    "baseline": {
+      "accuracy": 0.3088235294117647,
+      "balanced_accuracy": 0.5,
+      "macro_f1": 0.21428571428571427,
+      "confusion_matrix": [
+        [
+          0,
+          9,
+          5,
+          20
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "Benign": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 34.0
+        },
+        "FTP Exploitation": {
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.2857142857142857,
+          "support": 3.0
+        },
+        "SQL Injection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 13.0
+        },
+        "XSS": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1-score": 0.5714285714285714,
+          "support": 18.0
+        },
+        "accuracy": 0.3088235294117647,
+        "macro avg": {
+          "precision": 0.14166666666666666,
+          "recall": 0.5,
+          "f1-score": 0.21428571428571427,
+          "support": 68.0
+        },
+        "weighted avg": {
+          "precision": 0.11323529411764706,
+          "recall": 0.3088235294117647,
+          "f1-score": 0.1638655462184874,
+          "support": 68.0
+        }
+      }
+    },
+    "refinement": {
+      "accuracy": 0.3088235294117647,
+      "balanced_accuracy": 0.5,
+      "macro_f1": 0.2098901098901099,
+      "confusion_matrix": [
+        [
+          0,
+          9,
+          3,
+          22
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "Benign": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 34.0
+        },
+        "FTP Exploitation": {
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.2857142857142857,
+          "support": 3.0
+        },
+        "SQL Injection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 13.0
+        },
+        "XSS": {
+          "precision": 0.3829787234042553,
+          "recall": 1.0,
+          "f1-score": 0.5538461538461539,
+          "support": 18.0
+        },
+        "accuracy": 0.3088235294117647,
+        "macro avg": {
+          "precision": 0.1374113475177305,
+          "recall": 0.5,
+          "f1-score": 0.2098901098901099,
+          "support": 68.0
+        },
+        "weighted avg": {
+          "precision": 0.10872966207759699,
+          "recall": 0.3088235294117647,
+          "f1-score": 0.1592113768584357,
+          "support": 68.0
+        }
+      }
+    }
+  },
+  "passes_known_holdouts": false,
+  "active_research_baseline": "models\\independent_capture_80_18\\lightgbm.txt"
+}

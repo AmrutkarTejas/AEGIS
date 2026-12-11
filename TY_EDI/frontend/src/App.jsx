@@ -1,13 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import IncidentWorkspace from './IncidentWorkspace.jsx';
+import ShapExplanation from './ShapExplanation.jsx';
 
 const API_BASE = '/api';
-const FORMATS = {
-  Length: ['Packet length', 'bytes'],
-  flow_elapsed: ['Elapsed flow time', 's'],
-  flow_gap: ['Gap between flow packets', 's'],
-  service_port: ['Service port', ''],
-};
-const number = new Intl.NumberFormat('en', { maximumFractionDigits: 4 });
 const count = new Intl.NumberFormat('en');
 
 async function api(path, options) {
@@ -18,19 +13,6 @@ async function api(path, options) {
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || 'The request failed.');
   return data;
-}
-
-function featureName(key) {
-  if (FORMATS[key]) return FORMATS[key][0];
-  const name = key.replaceAll('_', ' ');
-  return name[0].toUpperCase() + name.slice(1);
-}
-
-function featureValue(key, value) {
-  if (value == null) return 'Missing';
-  if (typeof value === 'string') return value;
-  const unit = FORMATS[key]?.[1] || (key.endsWith('bytes') ? 'bytes' : '');
-  return [number.format(value), unit].filter(Boolean).join(' ');
 }
 
 function WorkspaceNav({ page, select }) {
@@ -48,12 +30,15 @@ function WorkspaceNav({ page, select }) {
           onClick={() => select('detection')}>
           <span className="nav-icon radar-icon" aria-hidden="true" /> Detection
         </button>
+        <button type="button" aria-current={page === 'incidents' ? 'page' : undefined}
+          onClick={() => select('incidents')}>
+          <span className="nav-icon incident-icon" aria-hidden="true" /> Incidents
+        </button>
         <button type="button" aria-current={page === 'evaluation' ? 'page' : undefined}
           onClick={() => select('evaluation')}>
           <span className="nav-icon chart-icon" aria-hidden="true" /> Model evaluation
         </button>
       </nav>
-      <div className="sidebar-footer"><span className="indicator" aria-hidden="true" /> LightGBM detector</div>
     </aside>
   );
 }
@@ -85,79 +70,47 @@ function DetectionResult({ sample, prediction }) {
   );
 }
 
-function Evidence({ attributions }) {
-  return (
-    <section className="panel" aria-labelledby="evidence-title">
-      <div className="panel-heading">
-        <h2 id="evidence-title">Detection evidence</h2>
-        <p>LightGBM feature contributions to the predicted class.</p>
-      </div>
-      {attributions.length ? (
-        <table className="evidence-table">
-          <thead><tr><th scope="col">Feature</th><th scope="col">Packet input</th><th scope="col">Contribution</th></tr></thead>
-          <tbody>
-            {attributions.map(item => {
-              const score = item.raw_score_contribution;
-              return (
-                <tr key={item.feature}>
-                  <th scope="row">{featureName(item.feature)}</th>
-                  <td>{featureValue(item.feature, item.value)}</td>
-                  <td className="contribution">
-                    <span className={score < 0 ? 'negative' : 'positive'}>
-                      {score > 0 ? '+' : ''}{score.toFixed(3)}
-                    </span>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      ) : <p className="panel-empty">No individual features contributed to this prediction.</p>}
-    </section>
-  );
-}
-
-function ResponseGuidance({ prediction }) {
-  const mapping = prediction.mitre;
-  const technique = mapping?.technique_id;
+function ResponseGuidance({ prediction, investigate, investigating, investigationError }) {
   return (
     <section className="panel response" aria-labelledby="response-title">
       <div className="panel-heading">
-        <h2 id="response-title">Response guidance</h2>
-        <p>Suggested actions for analyst review.</p>
+        <h2 id="response-title">Next action</h2>
+        <p>{prediction.is_attack ? 'Investigate to see the proposed response and decide whether to run it.' : 'No response needed for this benign prediction.'}</p>
       </div>
-      {technique && (
-        <div className="technique">
-          <span className="technique-id">{technique}</span>
-          <strong>{mapping.technique_name}</strong>
-          <span className="technique-detail">MITRE ATT&amp;CK · {mapping.tactic}</span>
+      {prediction.is_attack && (
+        <div className="investigation-action">
+          <button className="primary-button" onClick={investigate} disabled={investigating}>
+            {investigating ? 'Investigating…' : 'Investigate'}<span aria-hidden="true">→</span>
+          </button>
+          {investigationError && <p className="notice error" role="alert">{investigationError}</p>}
         </div>
       )}
-      <div className="action">
-        <h3>{prediction.is_attack ? 'Recommended action' : 'Monitoring'}</h3>
-        <p>{mapping?.recommended_action || 'No playbook is configured for this class. Review the evidence before choosing a response.'}</p>
-      </div>
     </section>
   );
 }
 
-function DetectionWorkspace() {
-  const [filter, setFilter] = useState('ANY');
-  const [request, setRequest] = useState({ label: 'ANY' });
+function DetectionWorkspace({ openIncident }) {
+  const [filter, setFilter] = useState('');
+  const [request, setRequest] = useState({ label: '' });
   const [model, setModel] = useState(null);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [investigating, setInvestigating] = useState(false);
+  const [investigationError, setInvestigationError] = useState('');
+  const investigationRequest = useRef(null);
 
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
     async function analyze() {
       try {
-        const [details, sample] = await Promise.all([
-          api('/model', { signal }),
-          api('/random-sample?class=' + encodeURIComponent(request.label), { signal }),
-        ]);
+        const details = await api('/model', { signal });
+        const selection = request.label || 'sample:' + details.demo_samples[0].id;
+        const samplePath = selection.startsWith('sample:')
+          ? '/sample?id=' + encodeURIComponent(selection.slice(7))
+          : '/random-sample?class=' + encodeURIComponent(selection);
+        const sample = await api(samplePath, { signal });
         const prediction = await api('/predict', {
           method: 'POST', signal,
           headers: { 'Content-Type': 'application/json' },
@@ -165,6 +118,7 @@ function DetectionWorkspace() {
         });
         if (signal.aborted) return;
         setModel(details);
+        if (!request.label) setFilter(selection);
         setResult({ sample, prediction });
         setLoading(false);
       } catch (failure) {
@@ -181,8 +135,30 @@ function DetectionWorkspace() {
   function submit(event) {
     event.preventDefault();
     setError('');
+    setInvestigationError('');
     setLoading(true);
     setRequest({ label: filter });
+  }
+
+  async function investigate() {
+    const sampleId = result.sample.id;
+    if (investigationRequest.current?.sampleId !== sampleId) {
+      investigationRequest.current = { sampleId, requestId: crypto.randomUUID() };
+    }
+    setInvestigating(true);
+    setInvestigationError('');
+    try {
+      const incident = await api('/incidents', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sample_id: sampleId, request_id: investigationRequest.current.requestId }),
+      });
+      investigationRequest.current = null;
+      openIncident(incident.id);
+    } catch (failure) {
+      setInvestigationError(failure.message);
+    } finally {
+      setInvestigating(false);
+    }
   }
 
   return (
@@ -205,12 +181,21 @@ function DetectionWorkspace() {
         <div className="sample-controls">
           <label>
             Sample class
-            <select value={filter} onChange={event => setFilter(event.target.value)} disabled={!model}>
+            <select value={filter} onChange={event => setFilter(event.target.value)}
+              disabled={!model || loading || investigating}>
+              <option value="" disabled>Choose a sample</option>
+              {model && (
+                <optgroup label="Recorded incidents">
+                  {model.demo_samples.map(sample => (
+                    <option key={sample.id} value={'sample:' + sample.id}>{sample.label} · recorded</option>
+                  ))}
+                </optgroup>
+              )}
               <option value="ANY">All classes</option>
               {model?.classes.map(label => <option key={label} value={label}>{label}</option>)}
             </select>
           </label>
-          <button type="submit" className="primary-button" disabled={loading}>
+          <button type="submit" className="primary-button" disabled={loading || investigating}>
             {loading ? 'Analyzing…' : 'Analyze sample'}<span aria-hidden="true">→</span>
           </button>
         </div>
@@ -221,8 +206,9 @@ function DetectionWorkspace() {
         <>
           <DetectionResult sample={result.sample} prediction={result.prediction} />
           <div className="detail-grid">
-            <Evidence attributions={result.prediction.attributions} />
-            <ResponseGuidance prediction={result.prediction} />
+            <ShapExplanation className="panel shap-panel" headingId="detection-shap" attributions={result.prediction.attributions} prediction={result.prediction.prediction} />
+            <ResponseGuidance prediction={result.prediction} investigate={investigate}
+              investigating={investigating} investigationError={investigationError} />
           </div>
         </>
       )}
@@ -275,6 +261,18 @@ function ModelEvaluation() {
                   <div><dt>Benign false-positive rate</dt><dd>{(model.benign_false_positive_rate * 100).toFixed(2)}%</dd></div>
                   <div><dt>Test packets</dt><dd>{count.format(benchmark.test_count)}</dd></div>
                 </dl>
+                <details className="benchmark-details">
+                  <summary>Dataset splits and per-class recall</summary>
+                  <p>{count.format(benchmark.split_counts.train)} training · {count.format(benchmark.split_counts.validation)} validation · {count.format(benchmark.split_counts.test)} test</p>
+                  <table>
+                    <thead><tr><th scope="col">Class</th><th scope="col">Test packets</th><th scope="col">Recall</th></tr></thead>
+                    <tbody>
+                      {model.per_class.map(row => (
+                        <tr key={row.label}><th scope="row">{row.label}</th><td>{count.format(row.test_count)}</td><td>{(row.recall * 100).toFixed(1)}%</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </details>
               </div>
             </section>
           );
@@ -286,12 +284,22 @@ function ModelEvaluation() {
 
 export default function App() {
   const [page, setPage] = useState('detection');
+  const [selectedIncident, setSelectedIncident] = useState(null);
+
+  function openIncident(id) {
+    setSelectedIncident(id);
+    setPage('incidents');
+  }
+
   return (
     <div className="workspace">
       <WorkspaceNav page={page} select={setPage} />
       <main className="main">
         <div className="main-content">
-          <div hidden={page !== 'detection'}><DetectionWorkspace /></div>
+          <div hidden={page !== 'detection'}><DetectionWorkspace openIncident={openIncident} /></div>
+          {page === 'incidents' && (
+            <IncidentWorkspace api={api} selectedId={selectedIncident} select={setSelectedIncident} />
+          )}
           {page === 'evaluation' && <ModelEvaluation />}
         </div>
       </main>

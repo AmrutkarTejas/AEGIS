@@ -153,7 +153,7 @@ def original_partitions(stamps, chosen):
     return packet_split, observation_split
 
 
-def extract_capture(archive, capture, chosen, vocab, whole_capture_split=None, original=False):
+def extract_capture(archive, capture, chosen, vocab, whole_capture_split=None, original=False, feature_builder=None):
     count = capture["rows"]
     packets = np.empty(count, dtype=PACKET_DTYPE)
     base = np.empty((len(chosen), len(FEATURES)), dtype=np.float32)
@@ -162,6 +162,8 @@ def extract_capture(archive, capture, chosen, vocab, whole_capture_split=None, o
     with archive.open(capture["file"]) as stream:
         reader = csv.reader(io.TextIOWrapper(stream, encoding="utf-8-sig", newline=""))
         header = next(reader)
+        if feature_builder:
+            feature_builder.set_header(header)
         fields = [header.index(name) for name in PACKET_FIELDS]
         nums = [header.index(name) for name in NUMERIC]
         cats = [header.index(name) for name in CATEGORIES]
@@ -191,6 +193,8 @@ def extract_capture(archive, capture, chosen, vocab, whole_capture_split=None, o
                     categorical.append(mapping.setdefault(value, len(mapping)) if value else np.nan)
                 base[pointer] = numeric + categorical
                 pointer += 1
+            if feature_builder:
+                feature_builder.observe(row, read)
             read += 1
     expected_labels = {key.casefold(): value for key, value in capture["labels"].items()}
     if read != count or dict(labels) != expected_labels or pointer != len(chosen):
@@ -211,6 +215,8 @@ def extract_capture(archive, capture, chosen, vocab, whole_capture_split=None, o
         observations = split[chosen]
     extra = most_recent_context(packets, order, chosen, split)
     keep = observations < 3
+    if feature_builder:
+        extra = np.column_stack((extra, feature_builder.aggregate(packets, order, chosen, split)))
     return base[keep], extra[keep], observations[keep], traffic_types.most_common(5)
 
 
@@ -311,7 +317,8 @@ def verify_original_baseline(base, y, vocab, names, threads):
     return results
 
 
-def compare(base, context, split, y, rounds, threads, output, model_dir, vocab, details, original=False):
+def compare(base, context, split, y, rounds, threads, output, model_dir, vocab, details, original=False,
+            lightgbm_only=False):
     names = list(CLASS_NAMES.values())
     train, validation, test = (split == index for index in range(3))
     for mask in (train, validation, test):
@@ -322,7 +329,9 @@ def compare(base, context, split, y, rounds, threads, output, model_dir, vocab, 
     weights[y[train] == names.index("Benign")] *= benign_multiplier
     choices = sorted(set((rounds // 2, rounds * 3 // 4, rounds)))
     variants = [("context", np.column_stack((base, context)), FEATURES + CONTEXT)]
-    if original:
+    if lightgbm_only:
+        results = {}
+    elif original:
         results = {"packet": verify_original_baseline(base[test], y[test], vocab, names, threads)}
     else:
         variants.insert(0, ("packet", base, FEATURES))
@@ -337,7 +346,7 @@ def compare(base, context, split, y, rounds, threads, output, model_dir, vocab, 
         x_train = matrix[train]
         x_val = matrix[validation]
         x_test = matrix[test]
-        for kind in ("LightGBM", "XGBoost"):
+        for kind in (("LightGBM",) if lightgbm_only else ("LightGBM", "XGBoost")):
             print(f"Training {kind} with {variant} features on {len(x_train):,} observations", flush=True)
             started = time.perf_counter()
             if kind == "LightGBM":
@@ -414,10 +423,17 @@ def main():
     parser.add_argument("--cache", type=Path, help="Save or reuse the extracted feature sample")
     parser.add_argument("--original-test", action="store_true",
                         help="Reproduce the original packet test set and use an earlier validation split")
+    parser.add_argument("--finalize-lightgbm", action="store_true",
+                        help="Train one dashboard LightGBM in a separate model directory")
     args = parser.parse_args()
     if args.max_per_csv < 100 or args.rounds < 4 or args.threads < 1:
         parser.error("need at least 100 samples per CSV, 4 rounds, and 1 thread")
-    run_name = "lsnm2024_original_test" if args.original_test else "lsnm2024_context"
+    if args.finalize_lightgbm and not args.original_test:
+        parser.error("--finalize-lightgbm requires --original-test for dashboard sample compatibility")
+    if args.finalize_lightgbm:
+        run_name = "lsnm2024_final"
+    else:
+        run_name = "lsnm2024_original_test" if args.original_test else "lsnm2024_context"
     output_dir = ROOT / "outputs" / run_name
     model_dir = ROOT / "models" / run_name
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -439,7 +455,8 @@ def main():
                                    "vocab": vocab, "captures": details})
             with args.cache.open("xb") as stream:
                 np.savez_compressed(stream, base=base, context=context, split=split, labels=y, metadata=metadata)
-    compare(base, context, split, y, args.rounds, args.threads, output, model_dir, vocab, details, args.original_test)
+    compare(base, context, split, y, args.rounds, args.threads, output, model_dir, vocab, details, args.original_test,
+            args.finalize_lightgbm)
 
 
 if __name__ == "__main__":

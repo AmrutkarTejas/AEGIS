@@ -1,0 +1,1202 @@
+{
+  "model": "LightGBM",
+  "classes": [
+    "MITM ARP Spoofing",
+    "Benign",
+    "DDoS RAW IP",
+    "DDoS ICMP",
+    "DDoS UDP",
+    "DoS",
+    "FTP Exploitation",
+    "FTP Brute Force",
+    "Fuzzing",
+    "ICMP Flood",
+    "Port Scan",
+    "Remote Code Execution",
+    "SQL Injection",
+    "SSH Brute Force",
+    "SYN Flood",
+    "XSS"
+  ],
+  "features": [
+    "Length",
+    "IP_Length",
+    "IP_TTL",
+    "IP_Flags",
+    "IP_Fragment_Offset",
+    "IP_Version",
+    "IP_DSCP_Field",
+    "TCP_Length",
+    "TCP_Flags",
+    "TCP_Window_Size",
+    "UDP_Length",
+    "ICMP_Type",
+    "HTTP_Response_Code",
+    "HTTP_Content-Length",
+    "Ethernet_Type",
+    "IP_Protocol",
+    "HTTP_Request_Method",
+    "flow_packets",
+    "flow_bytes",
+    "flow_elapsed",
+    "flow_gap",
+    "flow_mean_length",
+    "flow_reverse_packets",
+    "flow_reverse_bytes",
+    "flow_syn",
+    "flow_ack",
+    "flow_reset",
+    "flow_fin",
+    "source_packets",
+    "source_bytes",
+    "source_distinct_peers",
+    "source_distinct_ports",
+    "target_packets",
+    "target_bytes",
+    "target_distinct_peers",
+    "target_distinct_ports",
+    "window_packets",
+    "window_bytes",
+    "service_port",
+    "dissected_http",
+    "dissected_ftp",
+    "dissected_tls",
+    "dissected_dns",
+    "tcp_payload_length",
+    "http_uri_length",
+    "http_parameter_count",
+    "http_encoded_character_count",
+    "http_punctuation_count",
+    "http_status_family",
+    "http_has_content_type",
+    "ftp_status_family",
+    "history_packets",
+    "history_reverse_fraction",
+    "history_payload_fraction",
+    "history_payload_mean",
+    "history_syn_fraction",
+    "history_reset_fraction",
+    "history_http_fraction",
+    "history_ftp_fraction",
+    "history_ftp_error_fraction",
+    "history_http_requests",
+    "history_uri_length_mean",
+    "history_http_encoded_mean",
+    "history_http_punctuation_mean",
+    "history_elapsed"
+  ],
+  "source": {
+    "url": "https://www.kaggle.com/datasets/ealgul/scada-dataset-v01",
+    "sha256": "4afe358e08ce2374bf952e9ebc02923048108b9f5e29d5a76df743c11b4a5cbd",
+    "partition": "train",
+    "counts": {
+      "Benign": 407,
+      "SQL Injection": 383
+    }
+  },
+  "frozen_split_sha256": "c0df5768d8187291ddadc2dd6b5e4b36aa042fae428695141d47db9dc963e607",
+  "lsnm_counts": {
+    "train": 173419,
+    "validation": 58581,
+    "test": 85143
+  },
+  "capture_partitions": [
+    {
+      "file": "Dataset-Ready (Use This)/Benign/normal_data.csv",
+      "class": "Benign",
+      "csv_rows": 1259470,
+      "explicit_row_label": true,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          968018
+        ],
+        [
+          "HTTP",
+          283035
+        ],
+        [
+          "DNS",
+          7180
+        ],
+        [
+          "ARP",
+          1010
+        ],
+        [
+          "NBNS",
+          66
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10856,
+        3644,
+        3500
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/ARP-spoof/MITM-ARP Spoofing.csv",
+      "class": "MITM ARP Spoofing",
+      "csv_rows": 96895,
+      "explicit_row_label": true,
+      "top_packet_protocols": [
+        [
+          "ARP",
+          96799
+        ],
+        [
+          "TCP",
+          37
+        ],
+        [
+          "ICMP",
+          24
+        ],
+        [
+          "DHCP",
+          8
+        ],
+        [
+          "NBNS",
+          6
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10759,
+        3609,
+        3632
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/DDOS RAW/DDOSRAW.csv",
+      "class": "DDoS RAW IP",
+      "csv_rows": 326485,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          326475
+        ],
+        [
+          "ARP",
+          4
+        ],
+        [
+          "ICMPv6",
+          2
+        ],
+        [
+          "NTP",
+          2
+        ],
+        [
+          "MDNS",
+          2
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10818,
+        3626,
+        3556
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/DDOS icmp/DDOS ICMP.csv",
+      "class": "DDoS ICMP",
+      "csv_rows": 199991,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "ICMP",
+          199977
+        ],
+        [
+          "ARP",
+          14
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10694,
+        3676,
+        3630
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/DDOS-UDP/3.csv",
+      "class": "DDoS UDP",
+      "csv_rows": 318209,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "UDP",
+          166325
+        ],
+        [
+          "ICMP",
+          151884
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10812,
+        3610,
+        3578
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/DOS/DOS_csvvvv.csv",
+      "class": "DoS",
+      "csv_rows": 369288,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          232626
+        ],
+        [
+          "ICMP",
+          92212
+        ],
+        [
+          "HTTP",
+          44321
+        ],
+        [
+          "DNS",
+          45
+        ],
+        [
+          "QUIC",
+          31
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10666,
+        3685,
+        3649
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/Exploiting FTP/5.csv",
+      "class": "FTP Exploitation",
+      "csv_rows": 135729,
+      "explicit_row_label": true,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          134591
+        ],
+        [
+          "DNS",
+          350
+        ],
+        [
+          "HTTP",
+          136
+        ],
+        [
+          "FTP",
+          79
+        ],
+        [
+          "MySQL",
+          71
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10513,
+        3807,
+        0
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/Exploiting FTP/FTP_EXP1.csv",
+      "class": "FTP Exploitation",
+      "csv_rows": 72074,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          46492
+        ],
+        [
+          "FTP",
+          25574
+        ],
+        [
+          "NBNS",
+          6
+        ],
+        [
+          "BROWSER",
+          2
+        ]
+      ],
+      "whole_csv_test": true,
+      "samples_by_split": [
+        0,
+        0,
+        18000
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/FTP Brute Force/10.csv",
+      "class": "FTP Brute Force",
+      "csv_rows": 121916,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          111704
+        ],
+        [
+          "DNS",
+          6742
+        ],
+        [
+          "FTP",
+          2936
+        ],
+        [
+          "ICMPv6",
+          185
+        ],
+        [
+          "ARP",
+          120
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10910,
+        3523,
+        3567
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/Fuzzing/Fuzzing.csv",
+      "class": "Fuzzing",
+      "csv_rows": 117558,
+      "explicit_row_label": true,
+      "top_packet_protocols": [
+        [
+          "HTTP",
+          87645
+        ],
+        [
+          "TCP",
+          29911
+        ],
+        [
+          "BROWSER",
+          2
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10575,
+        3662,
+        3763
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/ICMP Flood/ICMP-Flood.csv",
+      "class": "ICMP Flood",
+      "csv_rows": 240082,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "ICMP",
+          240078
+        ],
+        [
+          "ARP",
+          4
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10830,
+        3552,
+        3618
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/Port Scanning/6.csv",
+      "class": "Port Scan",
+      "csv_rows": 162319,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          156717
+        ],
+        [
+          "UDP",
+          1858
+        ],
+        [
+          "ICMP",
+          1421
+        ],
+        [
+          "TFTP",
+          574
+        ],
+        [
+          "HTTP",
+          379
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10878,
+        3486,
+        3636
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/Remote Code Execution/7.csv",
+      "class": "Remote Code Execution",
+      "csv_rows": 278873,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          223940
+        ],
+        [
+          "HTTP",
+          54669
+        ],
+        [
+          "DNS",
+          76
+        ],
+        [
+          "Rlogin",
+          72
+        ],
+        [
+          "Portmap",
+          24
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10763,
+        3679,
+        3558
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/SQL injection/SQL Injection.csv",
+      "class": "SQL Injection",
+      "csv_rows": 271,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          217
+        ],
+        [
+          "HTTP",
+          34
+        ],
+        [
+          "SSDP",
+          7
+        ],
+        [
+          "DNS",
+          4
+        ],
+        [
+          "ARP",
+          4
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        162,
+        54,
+        0
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/SQL injection/SQL-Injection2.csv",
+      "class": "SQL Injection",
+      "csv_rows": 17868,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          10908
+        ],
+        [
+          "DNS",
+          4664
+        ],
+        [
+          "HTTP",
+          2231
+        ],
+        [
+          "ARP",
+          44
+        ],
+        [
+          "ICMP",
+          9
+        ]
+      ],
+      "whole_csv_test": true,
+      "samples_by_split": [
+        0,
+        0,
+        17868
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/SQL injection/SQLinjection-UPDATED.csv",
+      "class": "SQL Injection",
+      "csv_rows": 269586,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          223055
+        ],
+        [
+          "HTTP",
+          45738
+        ],
+        [
+          "TLSv1.3",
+          449
+        ],
+        [
+          "QUIC",
+          217
+        ],
+        [
+          "DNS",
+          96
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10783,
+        3583,
+        0
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/SSH Brute Force/12.csv",
+      "class": "SSH Brute Force",
+      "csv_rows": 139762,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          67815
+        ],
+        [
+          "SSHv2",
+          60938
+        ],
+        [
+          "DNS",
+          9450
+        ],
+        [
+          "ARP",
+          1228
+        ],
+        [
+          "HTTP",
+          114
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10728,
+        3641,
+        3631
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/XSS/9.csv",
+      "class": "XSS",
+      "csv_rows": 2128,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "HTTP",
+          1122
+        ],
+        [
+          "TCP",
+          1002
+        ],
+        [
+          "BROWSER",
+          4
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        1276,
+        425,
+        0
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/XSS/XSS-1.csv",
+      "class": "XSS",
+      "csv_rows": 2318,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          1289
+        ],
+        [
+          "DNS",
+          680
+        ],
+        [
+          "HTTP",
+          268
+        ],
+        [
+          "ARP",
+          42
+        ],
+        [
+          "QUIC",
+          16
+        ]
+      ],
+      "whole_csv_test": true,
+      "samples_by_split": [
+        0,
+        0,
+        2318
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/XSS/XSS-2.csv",
+      "class": "XSS",
+      "csv_rows": 213145,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          173138
+        ],
+        [
+          "HTTP",
+          39755
+        ],
+        [
+          "DNS",
+          102
+        ],
+        [
+          "TLSv1.3",
+          76
+        ],
+        [
+          "HTTP/XML",
+          48
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10716,
+        3638,
+        0
+      ]
+    },
+    {
+      "file": "Dataset-Ready (Use This)/Malicious/syn flood/SYN-Flood.csv",
+      "class": "SYN Flood",
+      "csv_rows": 199949,
+      "explicit_row_label": false,
+      "top_packet_protocols": [
+        [
+          "TCP",
+          199497
+        ],
+        [
+          "X11",
+          103
+        ],
+        [
+          "TPKT",
+          51
+        ],
+        [
+          "BitTorrent",
+          17
+        ],
+        [
+          "TPM",
+          17
+        ]
+      ],
+      "whole_csv_test": false,
+      "samples_by_split": [
+        10680,
+        3681,
+        3639
+      ]
+    }
+  ],
+  "selection": {
+    "transfer_weight": 1.0,
+    "balanced_accuracy": 0.9391487266098422,
+    "sql_recall": 0.9483090459169645,
+    "selection_score": 0.9409807904712667,
+    "rounds": 20
+  },
+  "validation_trials": [
+    {
+      "transfer_weight": 1.0,
+      "balanced_accuracy": 0.9391487266098422,
+      "sql_recall": 0.9483090459169645,
+      "selection_score": 0.9409807904712667,
+      "rounds": 20
+    },
+    {
+      "transfer_weight": 5.0,
+      "balanced_accuracy": 0.9388314968523358,
+      "sql_recall": 0.9477591421501237,
+      "selection_score": 0.9406170259118934,
+      "rounds": 20
+    },
+    {
+      "transfer_weight": 10.0,
+      "balanced_accuracy": 0.9377059709926483,
+      "sql_recall": 0.951333516634589,
+      "selection_score": 0.9404314801210365,
+      "rounds": 20
+    }
+  ],
+  "test": {
+    "accuracy": 0.6265929084011604,
+    "balanced_accuracy": 0.7935186828706571,
+    "macro_f1": 0.7128618183367899,
+    "benign_false_positive_rate": 0.1537142857142857,
+    "confusion_matrix": [
+      [
+        3488,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        3,
+        0,
+        1,
+        131,
+        0,
+        0
+      ],
+      [
+        0,
+        2962,
+        0,
+        0,
+        0,
+        199,
+        0,
+        0,
+        283,
+        0,
+        0,
+        16,
+        5,
+        0,
+        0,
+        35
+      ],
+      [
+        0,
+        0,
+        3556,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3629,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3578,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        142,
+        0,
+        2271,
+        7,
+        1044,
+        0,
+        0,
+        33,
+        0,
+        6,
+        88,
+        16,
+        0,
+        0,
+        42
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        191,
+        17460,
+        28,
+        0,
+        308,
+        8,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3559,
+        0,
+        0,
+        2,
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        14,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        3733,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        12
+      ],
+      [
+        0,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3604,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        3609,
+        0,
+        2,
+        7,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        5,
+        0,
+        4,
+        3513,
+        15,
+        7,
+        0,
+        3
+      ],
+      [
+        5,
+        837,
+        0,
+        0,
+        0,
+        603,
+        0,
+        1929,
+        97,
+        0,
+        1664,
+        26,
+        9379,
+        1573,
+        0,
+        1755
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        1,
+        0,
+        1,
+        3624,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3639,
+        0
+      ],
+      [
+        0,
+        102,
+        0,
+        0,
+        0,
+        47,
+        0,
+        159,
+        1,
+        0,
+        73,
+        3,
+        1195,
+        496,
+        0,
+        242
+      ]
+    ],
+    "per_class": {
+      "MITM ARP Spoofing": {
+        "precision": 0.9985685657028343,
+        "recall": 0.960352422907489,
+        "f1-score": 0.9790877192982456,
+        "support": 3632.0
+      },
+      "Benign": {
+        "precision": 0.7270495827196858,
+        "recall": 0.8462857142857143,
+        "f1-score": 0.7821494586744124,
+        "support": 3500.0
+      },
+      "DDoS RAW IP": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3556.0
+      },
+      "DDoS ICMP": {
+        "precision": 0.6136286777138992,
+        "recall": 0.9997245179063361,
+        "f1-score": 0.7604777870913663,
+        "support": 3630.0
+      },
+      "DDoS UDP": {
+        "precision": 0.998047419804742,
+        "recall": 1.0,
+        "f1-score": 0.9990227558285635,
+        "support": 3578.0
+      },
+      "DoS": {
+        "precision": 0.5512143611404435,
+        "recall": 0.28610578240613865,
+        "f1-score": 0.3766913223885982,
+        "support": 3649.0
+      },
+      "FTP Exploitation": {
+        "precision": 1.0,
+        "recall": 0.010611111111111111,
+        "f1-score": 0.020999395305370788,
+        "support": 18000.0
+      },
+      "FTP Brute Force": {
+        "precision": 0.1538295297372061,
+        "recall": 0.9977572189514998,
+        "f1-score": 0.26656180953450925,
+        "support": 3567.0
+      },
+      "Fuzzing": {
+        "precision": 0.8930622009569378,
+        "recall": 0.9920276375232527,
+        "f1-score": 0.9399471232531789,
+        "support": 3763.0
+      },
+      "ICMP Flood": {
+        "precision": 0.9997226074895977,
+        "recall": 0.996130458817026,
+        "f1-score": 0.9979233005676312,
+        "support": 3618.0
+      },
+      "Port Scan": {
+        "precision": 0.6365079365079365,
+        "recall": 0.9925742574257426,
+        "f1-score": 0.7756286266924565,
+        "support": 3636.0
+      },
+      "Remote Code Execution": {
+        "precision": 0.9611491108071135,
+        "recall": 0.9873524451939292,
+        "f1-score": 0.9740745875502564,
+        "support": 3558.0
+      },
+      "SQL Injection": {
+        "precision": 0.8834777694046722,
+        "recall": 0.5249048578464294,
+        "f1-score": 0.6585451481533493,
+        "support": 17868.0
+      },
+      "SSH Brute Force": {
+        "precision": 0.6200171086398631,
+        "recall": 0.9980721564307353,
+        "f1-score": 0.764879696074293,
+        "support": 3631.0
+      },
+      "SYN Flood": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3639.0
+      },
+      "XSS": {
+        "precision": 0.11578947368421053,
+        "recall": 0.10440034512510785,
+        "f1-score": 0.10980036297640654,
+        "support": 2318.0
+      },
+      "accuracy": 0.6265929084011604,
+      "macro avg": {
+        "precision": 0.7595040215193214,
+        "recall": 0.7935186828706571,
+        "f1-score": 0.7128618183367899,
+        "support": 85143.0
+      },
+      "weighted avg": {
+        "precision": 0.8308658988921628,
+        "recall": 0.6265929084011604,
+        "f1-score": 0.5961629251411424,
+        "support": 85143.0
+      }
+    },
+    "unseen_csv_accuracy": 0.256952809930341,
+    "unseen_csv_test_count": 38186
+  }
+}

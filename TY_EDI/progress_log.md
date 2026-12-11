@@ -188,3 +188,25 @@ from benign network flows.
 ### Output Files
 - `src/mitre_mapping.json` — MITRE ATT&CK matrix and playbook knowledge base
 - `src/mitre_lookup.py` — Programmatic lookup engine and interactive demo script
+
+## Four-class LightGBM baseline refinement
+
+Verified the saved 80.18% checkpoint against its recorded checksum and reproduced its original confusion matrix. Two offline subtype refinements were evaluated on the same original and later captures. The first scored 79.73% on the original holdout. The directional trial matched the checkpoint’s accuracy on both holdouts, improving original SQL Injection recall while reducing XSS recall. The project retains the original model for subsequent four-class comparisons.
+
+The later flows exhibited a substantial shift in duration and packet counts. A separate LightGBM fallback for web flows raised accuracy from 30.88% to 73.53% on the later holdout and from 80.18% to 81.31% on the original holdout. The original holdout had one fewer SQL Injection detection. The checkpoint and candidate weights are saved separately.
+
+False alarms accounted for 15 of the 18 later-capture errors. A richer LightGBM web filter and a labeled FTP flow reference corrected those false alarms, with one additional missed SQL Injection flow. The combination scored 94.12% on the reused 68-flow benchmark and reproduced 81.31% on the original 444 flows. The earlier 80.18% checkpoint was retained.
+
+## Finalized 16-class recorded demo
+
+Trained one LightGBM on the existing chronological LSNM2024 split. Validation selected 100 boosting rounds and the held-out packet test reproduced 91.75% accuracy. The detector serves the finalized model and the evaluation page exposes the split counts and recall for all 16 classes. The original model is backed up.
+
+The browser rehearsal covered benign and SQL Injection predictions, feature evidence, MITRE guidance, local AI investigation, approval and rejection. The HTTP checks covered all 16 class samples, verified simulation outcomes, report exports, and incident persistence after restarting the isolated rehearsal API. The approved response only exercised an in-memory fixture.
+
+Qwen now proposes a simulation playbook as well as evidence and a follow-up. The response card and incident report identify the chooser and give the rationale. An isolated API rehearsal verified service isolation after approval and that rejecting a WAF proposal skipped its simulation.
+
+The incident review now shows directional SHAP contributions, Qwen’s proposed action, and the analyst’s decision. Approval with changes stores the executed playbook and setting. In the browser rehearsal, the default WAF simulation blocked three of three mock attempts, a one-attempt allowance blocked two of three, and rejection skipped the run. The benign control remained allowed.
+
+Added a recorded ICMP Flood demo sample and scoped response rehearsal. The rate policy evaluates protocol, destination, and timed event counts. The web policy reports actual status codes from the demo application. Removed the static detector badge from the sidebar.
+
+Added live application policy deployment and rollback on the AEGIS search endpoint. Browser checks verified that an over-length query received HTTP 200 before approval, HTTP 403 while the rule was active, and HTTP 200 after rollback. The ordinary query returned HTTP 200 throughout.
