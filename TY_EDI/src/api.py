@@ -14,6 +14,8 @@ from urllib.parse import parse_qs, urlparse
 import psutil
 
 from incident_workflow import IncidentStore, Investigator, WorkflowError
+from lab_response import PROBES
+from live_capture import LiveCapture
 from lsnm_detector import LsnmDetector
 from protected_search import SEARCH_PATH, search
 
@@ -21,7 +23,11 @@ from protected_search import SEARCH_PATH, search
 BASE_DIR = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = BASE_DIR / "outputs"
 CHART_DIRS = {"eda", "model_eval", "shap"}
-INCIDENT_PATH = re.compile(r"/api/incidents/([0-9]{1,10})(?:/(review|report|deploy-policy|rollback-policy))?$")
+INCIDENT_ACTIONS = {"review", "deploy-policy", "rollback-policy", "deploy-lab-policy", "rollback-lab-policy"}
+INCIDENT_PATH = re.compile(
+    r"/api/incidents/([0-9]{1,10})(?:/(review|report|deploy-policy|rollback-policy|"
+    r"deploy-lab-policy|rollback-lab-policy|lab-target|lab-control|lab-read|lab-burst))?$"
+)
 
 
 class LiveNetworkMonitor:
@@ -219,6 +225,8 @@ class IDSRequestHandler(BaseHTTPRequestHandler):
                     raise WorkflowError(404, "Live socket monitoring is disabled in recorded demo mode.")
                 with self.server.live_monitor.capture_lock:
                     body = self.server.live_monitor.capture_window()
+            elif parsed.path == "/api/live-capture":
+                body = self.server.packet_capture.status()
             elif parsed.path == "/api/samples":
                 body = [detector.sample(label) for label in detector.classes]
             elif parsed.path == "/api/metrics":
@@ -229,6 +237,12 @@ class IDSRequestHandler(BaseHTTPRequestHandler):
                 status, body = search(parsed.query, self.server.incidents.active_search_policy())
                 self._json(status, body)
                 return
+            elif incident and incident[2] in PROBES:
+                status, body = self.server.incidents.probe_lab(int(incident[1]), incident[2])
+                self._json(status, body)
+                return
+            elif incident and incident[2] == "lab-burst":
+                body = self.server.incidents.probe_lab_burst(int(incident[1]))
             elif incident and incident[2] == "report":
                 incident_id = int(incident[1])
                 report = self.server.incidents.report(incident_id)
@@ -267,8 +281,9 @@ class IDSRequestHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         path = urlparse(self.path).path
         incident = INCIDENT_PATH.fullmatch(path)
-        is_incident_action = incident and incident[2] in ("review", "deploy-policy", "rollback-policy")
-        if path not in ("/api/predict", "/api/incidents") and not is_incident_action:
+        is_incident_action = incident and incident[2] in INCIDENT_ACTIONS
+        if path not in ("/api/predict", "/api/incidents", "/api/demo/incidents",
+                        "/api/live-capture/start", "/api/live-capture/pause") and not is_incident_action:
             self._json(404, {"error": "Unknown endpoint"})
             return
         try:
@@ -283,13 +298,33 @@ class IDSRequestHandler(BaseHTTPRequestHandler):
             status = 200
             if path == "/api/predict":
                 response = self.server.detector.predict(data.get("features"))
+            elif path == "/api/live-capture/start":
+                self.server.packet_capture.start(data.get("address"))
+                response = self.server.packet_capture.status()
+            elif path == "/api/live-capture/pause":
+                self.server.packet_capture.pause()
+                response = self.server.packet_capture.status()
             elif path == "/api/incidents":
-                response, created = self.server.incidents.open(data.get("sample_id"), data.get("request_id"))
+                response, created = self.server.incidents.open(
+                    data.get("sample_id"), data.get("request_id"), data.get("evidence_case", "corroborated"),
+                )
+                status = 201 if created else 200
+            elif path == "/api/demo/incidents":
+                response, created = self.server.incidents.open_demo(
+                    data.get("scenario"), data.get("seed"), data.get("request_id"),
+                    data.get("evidence_case", "corroborated"),
+                )
                 status = 201 if created else 200
             elif incident[2] == "deploy-policy":
                 response = self.server.incidents.deploy_search_policy(int(incident[1]), data.get("note", ""))
             elif incident[2] == "rollback-policy":
                 response = self.server.incidents.rollback_search_policy(int(incident[1]))
+            elif incident[2] == "deploy-lab-policy":
+                response = self.server.incidents.deploy_lab_policy(
+                    int(incident[1]), data.get("note", ""), data.get("approved_action"),
+                )
+            elif incident[2] == "rollback-lab-policy":
+                response = self.server.incidents.rollback_lab_policy(int(incident[1]))
             else:
                 response = self.server.incidents.review(int(incident[1]), data.get("decision"), data.get("note", ""),
                                                         data.get("changes"))
@@ -298,6 +333,9 @@ class IDSRequestHandler(BaseHTTPRequestHandler):
             return
         except (UnicodeError, ValueError, RecursionError) as error:
             self._json(400, {"error": str(error)})
+            return
+        except PermissionError as error:
+            self._json(403, {"error": str(error)})
             return
         except (OSError, sqlite3.Error):
             self._json(503, {"error": "Unable to update the local incident store."})
@@ -315,6 +353,7 @@ def run_server(port=5050, incident_db=None, investigator_port=None, investigator
             server.detector,
             Investigator(investigator_port, investigator_key),
         )
+        server.packet_capture = LiveCapture(server.detector, server.incidents)
         print(f"[API Server] LSNM2024 backend running on http://127.0.0.1:{server.server_port}", flush=True)
         server.serve_forever()
 

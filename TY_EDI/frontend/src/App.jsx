@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import IncidentWorkspace from './IncidentWorkspace.jsx';
+import LiveMonitor from './LiveMonitor.jsx';
 import ShapExplanation from './ShapExplanation.jsx';
 
 const API_BASE = '/api';
@@ -30,13 +31,13 @@ function WorkspaceNav({ page, select }) {
           onClick={() => select('detection')}>
           <span className="nav-icon radar-icon" aria-hidden="true" /> Detection
         </button>
+        <button type="button" aria-current={page === 'live' ? 'page' : undefined}
+          onClick={() => select('live')}>
+          <span className="nav-icon radar-icon" aria-hidden="true" /> Live Monitor
+        </button>
         <button type="button" aria-current={page === 'incidents' ? 'page' : undefined}
           onClick={() => select('incidents')}>
           <span className="nav-icon incident-icon" aria-hidden="true" /> Incidents
-        </button>
-        <button type="button" aria-current={page === 'evaluation' ? 'page' : undefined}
-          onClick={() => select('evaluation')}>
-          <span className="nav-icon chart-icon" aria-hidden="true" /> Model evaluation
         </button>
       </nav>
     </aside>
@@ -70,7 +71,7 @@ function DetectionResult({ sample, prediction }) {
   );
 }
 
-function ResponseGuidance({ prediction, investigate, investigating, investigationError }) {
+function ResponseGuidance({ prediction, investigate, investigating, investigationError, evidenceCase, setEvidenceCase }) {
   return (
     <section className="panel response" aria-labelledby="response-title">
       <div className="panel-heading">
@@ -79,6 +80,13 @@ function ResponseGuidance({ prediction, investigate, investigating, investigatio
       </div>
       {prediction.is_attack && (
         <div className="investigation-action">
+          <label>Lab evidence
+            <select value={evidenceCase} onChange={event => setEvidenceCase(event.target.value)} disabled={investigating}>
+              <option value="corroborated">Corroborated</option>
+              <option value="ambiguous">Uncertain</option>
+              <option value="expected">Expected activity</option>
+            </select>
+          </label>
           <button className="primary-button" onClick={investigate} disabled={investigating}>
             {investigating ? 'Investigating…' : 'Investigate'}<span aria-hidden="true">→</span>
           </button>
@@ -98,6 +106,7 @@ function DetectionWorkspace({ openIncident }) {
   const [error, setError] = useState('');
   const [investigating, setInvestigating] = useState(false);
   const [investigationError, setInvestigationError] = useState('');
+  const [evidenceCase, setEvidenceCase] = useState('corroborated');
   const investigationRequest = useRef(null);
 
   useEffect(() => {
@@ -142,15 +151,15 @@ function DetectionWorkspace({ openIncident }) {
 
   async function investigate() {
     const sampleId = result.sample.id;
-    if (investigationRequest.current?.sampleId !== sampleId) {
-      investigationRequest.current = { sampleId, requestId: crypto.randomUUID() };
+    if (investigationRequest.current?.sampleId !== sampleId || investigationRequest.current?.evidenceCase !== evidenceCase) {
+      investigationRequest.current = { sampleId, evidenceCase, requestId: crypto.randomUUID() };
     }
     setInvestigating(true);
     setInvestigationError('');
     try {
       const incident = await api('/incidents', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sample_id: sampleId, request_id: investigationRequest.current.requestId }),
+        body: JSON.stringify({ sample_id: sampleId, evidence_case: evidenceCase, request_id: investigationRequest.current.requestId }),
       });
       investigationRequest.current = null;
       openIncident(incident.id);
@@ -208,7 +217,8 @@ function DetectionWorkspace({ openIncident }) {
           <div className="detail-grid">
             <ShapExplanation className="panel shap-panel" headingId="detection-shap" attributions={result.prediction.attributions} prediction={result.prediction.prediction} />
             <ResponseGuidance prediction={result.prediction} investigate={investigate}
-              investigating={investigating} investigationError={investigationError} />
+              investigating={investigating} investigationError={investigationError}
+              evidenceCase={evidenceCase} setEvidenceCase={setEvidenceCase} />
           </div>
         </>
       )}
@@ -216,75 +226,10 @@ function DetectionWorkspace({ openIncident }) {
   );
 }
 
-function ModelEvaluation() {
-  const [benchmarks, setBenchmarks] = useState(null);
-  const [error, setError] = useState('');
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    api('/metrics', { signal: controller.signal })
-      .then(data => { if (!controller.signal.aborted) setBenchmarks(data); })
-      .catch(failure => { if (!controller.signal.aborted) setError(failure.message); });
-    return () => controller.abort();
-  }, [attempt]);
-
-  return (
-    <>
-      <header className="page-heading">
-        <div>
-          <h1>Model evaluation</h1>
-          <p>LightGBM performance across two LSNM2024 v2 test setups.</p>
-        </div>
-      </header>
-      {error && (
-        <div className="notice error" role="alert">
-          {error}{' '}
-          <button className="text-button" onClick={() => { setError(''); setAttempt(attempt + 1); }}>Retry</button>
-        </div>
-      )}
-      {!error && !benchmarks && <p className="notice" role="status">Loading benchmarks…</p>}
-      <div className="evaluation-grid">
-        {benchmarks?.map((benchmark, index) => {
-          const model = benchmark.models.LightGBM;
-          return (
-            <section key={benchmark.name} className="panel benchmark">
-              <div className="panel-heading">
-                <h2>{benchmark.name}</h2>
-                <p>{benchmark.description}.</p>
-              </div>
-              <div className="benchmark-body">
-                <span className="benchmark-label">{index === 0 ? 'Dashboard model' : 'Separate training run'}</span>
-                <dl className="benchmark-metrics">
-                  <div><dt>Test accuracy</dt><dd>{(model.accuracy * 100).toFixed(2)}%</dd></div>
-                  <div><dt>Macro-F1</dt><dd>{model.macro_f1.toFixed(3)}</dd></div>
-                  <div><dt>Benign false-positive rate</dt><dd>{(model.benign_false_positive_rate * 100).toFixed(2)}%</dd></div>
-                  <div><dt>Test packets</dt><dd>{count.format(benchmark.test_count)}</dd></div>
-                </dl>
-                <details className="benchmark-details">
-                  <summary>Dataset splits and per-class recall</summary>
-                  <p>{count.format(benchmark.split_counts.train)} training · {count.format(benchmark.split_counts.validation)} validation · {count.format(benchmark.split_counts.test)} test</p>
-                  <table>
-                    <thead><tr><th scope="col">Class</th><th scope="col">Test packets</th><th scope="col">Recall</th></tr></thead>
-                    <tbody>
-                      {model.per_class.map(row => (
-                        <tr key={row.label}><th scope="row">{row.label}</th><td>{count.format(row.test_count)}</td><td>{(row.recall * 100).toFixed(1)}%</td></tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </details>
-              </div>
-            </section>
-          );
-        })}
-      </div>
-    </>
-  );
-}
-
 export default function App() {
-  const [page, setPage] = useState('detection');
-  const [selectedIncident, setSelectedIncident] = useState(null);
+  const linkedIncident = Number(new URLSearchParams(window.location.search).get('incident'));
+  const [selectedIncident, setSelectedIncident] = useState(() => Number.isSafeInteger(linkedIncident) && linkedIncident > 0 ? linkedIncident : null);
+  const [page, setPage] = useState(() => selectedIncident ? 'incidents' : 'detection');
 
   function openIncident(id) {
     setSelectedIncident(id);
@@ -297,10 +242,10 @@ export default function App() {
       <main className="main">
         <div className="main-content">
           <div hidden={page !== 'detection'}><DetectionWorkspace openIncident={openIncident} /></div>
+          {page === 'live' && <LiveMonitor api={api} openIncident={openIncident} />}
           {page === 'incidents' && (
             <IncidentWorkspace api={api} selectedId={selectedIncident} select={setSelectedIncident} />
           )}
-          {page === 'evaluation' && <ModelEvaluation />}
         </div>
       </main>
     </div>

@@ -1,4 +1,4 @@
-param([switch]$RulesOnly)
+param([switch]$RulesOnly, [switch]$LiveCapture)
 
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
@@ -29,6 +29,27 @@ function Start-DemoService($file, $arguments, $workdir, $name) {
 }
 
 $backend = 'http://127.0.0.1:5050/api/model'
+if ($LiveCapture) {
+    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+    $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+    if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+        throw 'Open PowerShell as administrator, then rerun Start-Demo.ps1 -LiveCapture.'
+    }
+    if (Read-LocalService $backend) {
+        $capture = Read-LocalService 'http://127.0.0.1:5050/api/live-capture'
+        if (-not $capture -or $capture.requires_admin -or $capture.alert_policy_version -ne 4) {
+            $listener = Get-NetTCPConnection -LocalAddress '127.0.0.1' -LocalPort 5050 -State Listen -ErrorAction Stop
+            $process = Get-CimInstance Win32_Process -Filter "ProcessId = $($listener.OwningProcess)"
+            if ($process.CommandLine -notmatch 'src[/\\]api\.py' -or
+                $process.CommandLine -notmatch '--recorded-only' -or
+                $process.CommandLine -match '--incident-db') {
+                throw 'Port 5050 is occupied by another service.'
+            }
+            Stop-Process -Id $process.ProcessId -ErrorAction Stop
+            Wait-Process -Id $process.ProcessId -Timeout 5 -ErrorAction SilentlyContinue
+        }
+    }
+}
 if (-not (Read-LocalService $backend)) {
     $python = Join-Path $root 'venv/Scripts/python.exe'
     if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {

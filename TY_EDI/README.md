@@ -53,12 +53,78 @@ The earlier CICIDS2017-style training and evaluation scripts remain available se
 
 ## Faculty demo
 
+### Live IPv4 monitoring on Windows
+
+From Administrator PowerShell in the project directory, run
+`.\Start-Demo.ps1 -LiveCapture`. In the dashboard, open **Live Monitor**,
+select an active local IPv4 interface, then click **Start capture**. Use
+**Pause capture** to close the capture socket. No capture starts automatically.
+
+This mode reads IPv4 headers from the selected interface. It shares the
+training-time five-second context logic and checks up to 40 candidate packets
+per second. For TCP, the candidate check tracks completed, refused, and
+incomplete connection attempts. The alert list shows only incidents whose
+traffic evidence agrees with repeated LightGBM predictions. Live incidents
+show Qwen's recommendation for review in read-only mode. The separate terminal simulations exercise
+the local HTTP enforcement and rollback tools.
+
+Live accuracy must be evaluated on live traffic. This Windows capture source
+does not provide Ethernet or ARP frames or encrypted HTTP application fields.
+Use a controlled, authorized environment if you have live test traffic.
+
+### Three terminal-driven scenarios
+
+Run `.\Start-Demo.ps1` once. In a second PowerShell terminal, run these from the
+project directory, one scenario at a time:
+
+```powershell
+.\venv\Scripts\python.exe -B -u src/run_demo.py port-scan --wait
+.\venv\Scripts\python.exe -B -u src/run_demo.py icmp-flood --wait
+.\venv\Scripts\python.exe -B -u src/run_demo.py sql-injection --wait
+```
+
+Each run generates five synthetic feature observations and sends them to the
+actual LightGBM inference API. The expected label is evaluated separately.
+Open the incident link printed by the terminal. Read the lab evidence and
+recommendation, click **Approve and apply lab response**, and wait for the
+terminal to report the active HTTP check. Then click **Roll back lab response**
+and verify the target returns to HTTP 200. The control should stay at HTTP 200.
+
+To compare decisions for the same detection, click **Compare with scheduled
+activity** in the incident. This opens a second incident with the same detector
+input and a different lab evidence fixture. The history labels both cases.
+For a flood case, choose **Limit request rate**, approve, and click **Test three requests**.
+A fresh active window allows the first request and rate limits the next two.
+The control and read-only paths stay available. Rollback allows all three again.
+
+### Recorded packet walkthrough
+
+For the approval and rollback walkthrough, choose **MITM ARP Spoofing** (recorded
+test packet #4,386) in **Detection**, analyze it, and choose **Investigate**.
+New lab incidents show the inventory and activity checks. Qwen picks an extra
+read-only lookup before recommending an allowed action and citing a finding.
+The dashboard shows which options were available, what each option changes,
+and whether Qwen or the fallback rules supplied the recommendation. The analyst
+can approve the proposed response, select another permitted response, or reject.
+
+1. Click **Test lab access**. The target and control both return HTTP 200.
+2. Approve a restriction or isolation and click **Test lab access**. The target
+   returns HTTP 403 and the control remains HTTP 200. Read-only access is available
+   for a restriction and blocked for isolation.
+3. Click **Roll back lab response** and check again. Both return HTTP 200. The
+   timeline records approval, enforcement, and rollback.
+
+The ARP lab fixture compares the observed peer binding with a trusted binding.
+The approved policy enforces access on AEGIS-owned loopback HTTP endpoints.
+Detection uses a recorded packet, and the access check measures application
+containment. Open a new investigation to try the lab action for an older case.
+
 Run `.\Start-Demo.ps1` from this project directory and open [AEGIS](http://127.0.0.1:5173/).
 
 1. In **Detection**, analyze **Benign demo** (test packet #1,767).
 2. Select **SQL Injection · recorded** (test packet #36,506) or **ICMP Flood · recorded** (test packet #28,694), select **Analyze sample**, and choose **Investigate**.
-3. Read the SHAP contributions and Qwen's proposed action. For a proposed web response, **Check endpoint** sends two harmless requests to AEGIS's application endpoint. **Approve and apply rule** enables a live length limit on `/api/protected/search`. Check the endpoint again, then select **Roll back rule** and recheck to verify recovery. For a recorded policy replay, choose **Approve replay**, **Reject**, or **Edit response**.
-4. Compare each mock attack attempt and the benign control before and after the executed rule. Open **Incident details and report** for the timeline, MITRE mapping, and report download.
+3. Read the SHAP contributions and the proposed lab action. Use **Check lab access**, approve the lab policy, check again, roll back, then repeat the access check. The alternative policy replay has its own approval and edit flow. Older web incidents can also show the original search length policy.
+4. Compare the target and control results before enforcement, during enforcement, and after rollback. Open **Incident details and report** for the timeline, MITRE mapping, and report download.
 
 Incidents are stored in `.aegis-local/incidents.sqlite3`. The launcher uses recorded detections and disables host socket monitoring for the rehearsal. The ICMP Flood rehearsal evaluates timed synthetic ingress events against the approved protocol, destination, and rate limit. The HTTPS health check exercises the same destination outside the policy scope. The web rehearsal runs ordinary requests through an in-process demo application and displays HTTP 200 or HTTP 403. Analyst handoffs use a rehearsal queue. Reports include the approved scope, rule, review decision, and verification results. The rehearsal uses the Python standard library and requires no paid service.
 

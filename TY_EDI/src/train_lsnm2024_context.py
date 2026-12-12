@@ -7,7 +7,6 @@ import io
 import json
 import time
 from collections import Counter
-from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
@@ -17,20 +16,12 @@ import xgboost as xgb
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, classification_report, confusion_matrix, f1_score
 from sklearn.utils.class_weight import compute_sample_weight
 
+from packet_context import CONTEXT, WINDOW_SECONDS, PacketContext
 from train_lsnm2024 import ARCHIVE_SHA256, CATEGORIES, CLASS_NAMES, FEATURES, NUMERIC, SEED, number
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/lsnm2024_v2"
-CONTEXT = (
-    "flow_packets", "flow_bytes", "flow_elapsed", "flow_gap",
-    "flow_mean_length", "flow_reverse_packets", "flow_reverse_bytes",
-    "flow_syn", "flow_ack", "flow_reset", "flow_fin",
-    "source_packets", "source_bytes", "source_distinct_peers", "source_distinct_ports",
-    "target_packets", "target_bytes", "target_distinct_peers", "target_distinct_ports",
-    "window_packets", "window_bytes", "service_port",
-)
-WINDOW_SECONDS = 5
 PACKET_FIELDS = (
     "Frame Time (Epoch)", "IP Source", "IP Destination", "Source", "Destination",
     "IP Protocol", "Protocol", "TCP Source Port", "TCP Destination Port",
@@ -42,50 +33,6 @@ PACKET_DTYPE = np.dtype([
 ])
 
 
-@dataclass(slots=True)
-class Flow:
-    first_time: float
-    last_time: float
-    first_source: tuple
-    packets: int = 0
-    bytes: float = 0
-    reverse_packets: int = 0
-    reverse_bytes: float = 0
-    syn: int = 0
-    ack: int = 0
-    reset: int = 0
-    fin: int = 0
-
-    def observe(self, stamp, source, length, flags):
-        gap = stamp - self.last_time
-        self.last_time = stamp
-        self.packets += 1
-        self.bytes += length
-        if source != self.first_source:
-            self.reverse_packets += 1
-            self.reverse_bytes += length
-        self.syn += bool(flags & 2)
-        self.ack += bool(flags & 16)
-        self.reset += bool(flags & 4)
-        self.fin += bool(flags & 1)
-        return gap
-
-
-@dataclass(slots=True)
-class Endpoint:
-    packets: int = 0
-    bytes: float = 0
-    peers: set = field(default_factory=set)
-    ports: set = field(default_factory=set)
-
-    def observe(self, peer, port, length):
-        self.packets += 1
-        self.bytes += length
-        self.peers.add(peer)
-        if port:
-            self.ports.add(port)
-
-
 def unsigned(value):
     result = number(value)
     return int(result) if 0 <= result <= 65535 else 0
@@ -95,42 +42,12 @@ def most_recent_context(packets, order, selected_rows, split):
     """Use only packets at or before each observation inside its split and window."""
     features = np.empty((len(selected_rows), len(CONTEXT)), dtype=np.float32)
     selected = {int(index): row for row, index in enumerate(selected_rows)}
-    previous_window = None
+    context = PacketContext()
     for index in order:
-        stamp, src, dst, protocol, sport, dport, length, flags = packets[index]
-        window = (split[index], int(stamp // WINDOW_SECONDS))
-        if window != previous_window:
-            flows, sources, targets = {}, {}, {}
-            window_packets, window_bytes = 0, 0
-            previous_window = window
-        source, target = (src, sport), (dst, dport)
-        key = (protocol, source, target) if source <= target else (protocol, target, source)
-        flow = flows.get(key)
-        if flow is None:
-            flow = flows[key] = Flow(stamp, stamp, source)
-        gap = flow.observe(stamp, source, length, flags)
-        source_stats = sources.get(src)
-        if source_stats is None:
-            source_stats = sources[src] = Endpoint()
-        target_stats = targets.get(dst)
-        if target_stats is None:
-            target_stats = targets[dst] = Endpoint()
-        source_stats.observe(dst, dport, length)
-        target_stats.observe(src, dport, length)
-        window_packets += 1
-        window_bytes += length
         row = selected.get(int(index))
-        if row is None:
-            continue
-        port = min(sport, dport) if sport and dport else max(sport, dport)
-        features[row] = (
-            flow.packets, flow.bytes, stamp - flow.first_time, gap,
-            flow.bytes / flow.packets, flow.reverse_packets, flow.reverse_bytes,
-            flow.syn, flow.ack, flow.reset, flow.fin,
-            source_stats.packets, source_stats.bytes, len(source_stats.peers), len(source_stats.ports),
-            target_stats.packets, target_stats.bytes, len(target_stats.peers), len(target_stats.ports),
-            window_packets, window_bytes, port if 0 < port < 1024 else np.nan,
-        )
+        values = context.observe(*packets[index], partition=split[index], selected=row is not None)
+        if row is not None:
+            features[row] = values
     return features
 
 

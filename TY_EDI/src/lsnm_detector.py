@@ -12,6 +12,7 @@ import numpy as np
 MODEL_RUN = "lsnm2024_final"
 DEMO_SAMPLES = (
     {"id": 1767, "label": "Benign"},
+    {"id": 4386, "label": "MITM ARP Spoofing"},
     {"id": 36506, "label": "SQL Injection"},
     {"id": 28694, "label": "ICMP Flood"},
 )
@@ -143,7 +144,7 @@ class LsnmDetector:
             },
         }
 
-    def predict(self, features):
+    def predict(self, features, explain=True):
         if not isinstance(features, dict) or features.keys() != set(self.features):
             raise ValueError(f"Provide the {len(self.features)} LSNM2024 feature fields")
         values = []
@@ -161,7 +162,7 @@ class LsnmDetector:
         with self.predict_lock:
             lgb_prob = self.lightgbm.predict(vector, num_threads=2)[0]
             lgb_index = int(lgb_prob.argmax())
-            attributions = self._attributions(vector, features, lgb_index)
+            attributions = self._attributions(vector, features, lgb_index) if explain else []
         label = self.classes[lgb_index]
         mapping = self.mitre.get(ATTACK_MAPPING.get(label))
         return {
